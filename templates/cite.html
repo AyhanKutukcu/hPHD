@@ -25,6 +25,7 @@
     <div><pre><code>{{ citation.bibtex }}</code></pre>
     <button class="copy-button" type="button" data-copy="{{ citation.bibtex }}">Copy</button></div>
   </details>
+  {% if archive_doi %}<p><strong>Archived code and data:</strong> Zenodo, <a href="https://doi.org/{{ archive_doi }}" target="_blank" rel="noopener">doi:{{ archive_doi }}</a> (all versions).</p>{% endif %}
   <ul class="downloads-list">
     <li><strong>Primer pairs:</strong> also cite the source publication given for each pair (PMID/DOI on the primer pages and in the download files).</li>
     <li><strong>Pseudogene loci and sequences:</strong> derived from GENCODE Release {{ release.gencode_release }} on {{ release.genome_build }} — please also cite <a href="https://www.gencodegenes.org/" target="_blank" rel="noopener">GENCODE</a>.</li>

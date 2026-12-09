@@ -51,8 +51,8 @@ DATA_LICENSE = {
 #                     "doi": "10.1093/database/baxNNN"}
 ARTICLE_CITATION = None
 
-# Optional archived snapshot of each release (e.g. a Zenodo DOI). Leave None until minted.
-ARCHIVE_DOI = None
+# Archived snapshot on Zenodo: the concept DOI, which always resolves to the latest version.
+ARCHIVE_DOI = "10.5281/zenodo.25026998"
 
 MAINTENANCE_STATEMENT = (
     "hPHD is maintained by the Trakya University Bioinformatics Team. We are committed to "

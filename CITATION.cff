@@ -13,8 +13,8 @@ authors:
   - name: "Trakya University Bioinformatics Team"
     address: "Ahmet Karadeniz Campus, 22020 Edirne"
     country: TR
-# After the Zenodo record is created, add its concept DOI here:
-# doi: "10.5281/zenodo.XXXXXXX"
+# Zenodo concept DOI (resolves to the latest archived version)
+doi: "10.5281/zenodo.25026998"
 keywords:
   - pseudogenes
   - PCR primers

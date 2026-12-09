@@ -359,6 +359,7 @@ def cite_page():
         "cite.html",
         active_page="cite",
         citation=hphd_release.database_citation(accessed),
+        archive_doi=hphd_release.ARCHIVE_DOI,
         article=hphd_release.ARTICLE_CITATION,
         changelog=hphd_release.CHANGELOG,
         maintenance=hphd_release.MAINTENANCE_STATEMENT,
