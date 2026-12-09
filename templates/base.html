@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A research database for pseudogene-aware primer design and homology analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Human Pseudogenes and Homology Database">
+  <meta property="og:description" content="Primer evidence. Homology insight. One research-ready platform.">
+  <meta property="og:image" content="{{ url_for('static', filename='og.png', _external=True) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Human Pseudogenes and Homology Database">
+  <meta name="twitter:description" content="Primer evidence. Homology insight. One research-ready platform.">
+  <meta name="twitter:image" content="{{ url_for('static', filename='og.png', _external=True) }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='site logo.png') }}">
+  <title>{% block title %}Human Pseudogenes and Homology Database{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Shrikhand&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css', v='35') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="Human Pseudogenes and Homology Database home">
+        <img class="brand-logo" src="{{ url_for('static', filename='hphd-wordmark-v11.png') }}" alt="hPHD">
+        <span class="sr-only">Human Pseudogenes and Homology Database</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
+        <span class="sr-only">Open navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a class="{{ 'is-active' if active_page == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+        <a class="{{ 'is-active' if active_page == 'chat' else '' }}" href="/chat">Ask the literature</a>
+        <a class="{{ 'is-active' if active_page == 'protocol' else '' }}" href="/protocol">Protocol</a>
+        <a class="{{ 'is-active' if active_page == 'resources' else '' }}" href="/resources">Resources</a>
+        <a class="{{ 'is-active' if active_page == 'downloads' else '' }}" href="/downloads">Downloads</a>
+        <a class="{{ 'is-active' if active_page == 'submission' else '' }}" href="/submission">Submission</a>
+        <div class="language-switch" role="group" aria-label="Language selection">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="tr" aria-pressed="false">TR</button>
+        </div>
+        <a class="nav-cta {{ 'is-active' if active_page == 'help' else '' }}" href="/help">Help &amp; contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="shell flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              <span>{{ message }}</span>
+              <button type="button" aria-label="Dismiss message" data-dismiss-flash>×</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-intro">
+        <a class="brand brand-footer" href="{{ url_for('home') }}">
+          <img class="brand-logo brand-logo-footer" src="{{ url_for('static', filename='hphd-wordmark-v11.png') }}" alt="hPHD">
+          <span class="sr-only">Human Pseudogenes and Homology Database</span>
+        </a>
+        <p>A public research tool supporting pseudogene-aware genetic testing and homology analysis.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('home') }}">Database search</a></li>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/cite">Cite &amp; releases</a></li>
+          <li><a href="/submission">Submit data</a></li>
+          <li><a href="/resources">Research resources</a></li>
+          <li><a href="/help#team">Project team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Trakya University</h2>
+        <p>Ahmet Karadeniz Campus<br>22020 Merkez / Edirne, Türkiye</p>
+      </div>
+      <div class="footer-logo-wrap">
+        <img src="{{ url_for('static', filename='team-wordmark.png') }}" alt="Trakya University Bioinformatics Team">
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>Scientific data should be independently validated before clinical use.</span>
+      <span>&copy; 2026 hPHD · Release {{ release.version }} · Data licence <a href="{{ release.licence.url }}" target="_blank" rel="noopener">{{ release.licence.name }}</a></span>
+    </div>
+  </footer>
+
+
+  <!-- Site guide: a scripted navigator, not a language model. It only ever
+       returns pre-written steps, so it cannot invent instructions. -->
+  <div class="site-guide" data-site-guide>
+    <button class="site-guide-launcher" type="button" data-guide-toggle aria-expanded="false" aria-controls="site-guide-panel">
+      <span class="site-guide-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="presentation" focusable="false">
+          <path class="helix" d="M13 4c0 8 14 8 14 16S13 28 13 36" />
+          <path class="helix" d="M27 4c0 8-14 8-14 16s14 8 14 16" />
+          <line class="rung" x1="14.6" y1="10" x2="25.4" y2="10"/>
+          <line class="rung" x1="15.8" y1="20" x2="24.2" y2="20"/>
+          <line class="rung" x1="14.6" y1="30" x2="25.4" y2="30"/>
+        </svg>
+      </span>
+      <span class="site-guide-label">Site guide</span>
+    </button>
+
+    <div class="site-guide-panel" id="site-guide-panel" hidden>
+      <div class="site-guide-head">
+        <div>
+          <p class="section-kicker">Site guide</p>
+          <h2>What would you like to do?</h2>
+        </div>
+        <button class="site-guide-close" type="button" data-guide-close aria-label="Close the site guide">×</button>
+      </div>
+      <p class="site-guide-note">Written answers about using this site — no model is involved, so these steps never change on their own.</p>
+      <div class="site-guide-body" data-guide-body></div>
+      <div class="site-guide-topics" data-guide-topics></div>
+      <label class="site-guide-search">
+        <span class="sr-only">Search the site guide</span>
+        <input type="search" placeholder="e.g. how do I design primers?" data-guide-input>
+      </label>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js', v='32') }}" defer></script>
+  <script src="{{ url_for('static', filename='i18n.js', v='35') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use hPHD, please cite the release version you used."
+title: "hPHD: Human Pseudogenes and Homology Database"
+type: software
+version: "1.1.0"
+date-released: "2026-12-10"
+url: "https://hphd.trakya.edu.tr"
+repository-code: "https://github.com/AyhanKutukcu/hPHD"
+license: MIT
+# Replace this block with the author list (one entry per person:
+# family-names, given-names, orcid, affiliation).
+authors:
+  - name: "Trakya University Bioinformatics Team"
+    address: "Ahmet Karadeniz Campus, 22020 Edirne"
+    country: TR
+# After the Zenodo record is created, add its concept DOI here:
+# doi: "10.5281/zenodo.XXXXXXX"
+keywords:
+  - pseudogenes
+  - PCR primers
+  - primer design
+  - homology
+  - GENCODE

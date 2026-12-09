@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.gene_name if record else gene }} Sequence · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> Selected FASTA record</p><h1>{{ record.gene_name if record else gene }}</h1><p>{{ gene }}{% if record %} · {{ record.gene_type|replace('_', ' ') }}{% else %} · {{ header }}{% endif %}</p></div>
+    <div class="result-actions">
+      <a class="button button-light" href="{{ url_for('download_fasta', gene=gene) }}">Download FASTA ↓</a>
+      <a class="button button-outline-light" href="{{ url_for('blast_results', gene=gene, query=query, match=match) }}">BLAST full gene →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section shell result-layout">
+  <aside class="result-sidebar">
+    <p class="section-kicker">Record summary</p>
+    <dl class="record-facts">
+      <div><dt>Gene ID</dt><dd>{{ gene }}</dd></div>
+      {% if record %}<div><dt>Location</dt><dd>{{ record.chromosome }}:{{ "{:,}".format(record.start_1based) }}–{{ "{:,}".format(record.end_1based) }}</dd></div><div><dt>Strand</dt><dd>{{ record.strand }}</dd></div>{% endif %}
+      <div><dt>Sequence length</dt><dd>{{ sequence|length }} nt</dd></div>
+      {% if match %}<div><dt>Exact matched segment</dt><dd>{{ match|length }} nt</dd></div>{% endif %}
+      {% if record %}<div><dt>Ensembl transcript</dt><dd>{{ record.ensembl_transcripts|join(', ') if record.ensembl_transcripts else 'Not assigned' }}</dd></div><div><dt>RefSeq NM</dt><dd>{{ record.refseq_nm|join(', ') if record.refseq_nm else 'Not assigned' }}</dd></div><div><dt>RefSeq NR</dt><dd>{{ record.refseq_nr|join(', ') if record.refseq_nr else 'Not assigned' }}</dd></div>{% endif %}
+    </dl>
+    {% if query %}<div class="notice"><strong>Source query</strong><p>{{ query|length }} nucleotides supplied in the preceding homology search.</p></div>{% endif %}
+    <a class="button button-secondary button-full" href="{{ url_for('search', mode='homology', query=query) if query else url_for('home') }}">Back to results</a>
+  </aside>
+  <div class="result-main">
+    <div class="table-toolbar"><div><p class="section-kicker">FASTA sequence</p><h2>Reference record</h2></div><button class="button button-secondary" type="button" data-copy="{{ sequence }}">Copy sequence</button></div>
+    {% if match %}<div class="match-banner"><span></span><p><strong>{{ match }}</strong> is highlighted wherever it occurs in this record.</p></div>{% endif %}
+    <div class="fasta-viewer">
+      <div class="fasta-header">&gt;{{ header }}</div>
+      <code>{% if match %}{{ sequence|replace(match, '<mark>' ~ match ~ '</mark>')|safe }}{% else %}{{ sequence }}{% endif %}</code>
+    </div>
+    <div class="security-note"><span>i</span><p><strong>GENCODE v50 locus</strong>This sequence was extracted from the GRCh38 reference using the current GENCODE pseudogene annotation.</p></div>
+  </div>
+</section>
+{% endblock %}

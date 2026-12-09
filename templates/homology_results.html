@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}FASTA Match Results · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="result-hero homology-results-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> FASTA exact-substring search</p><h1>Closest local sequence match.</h1><p>Your {{ query|length }}-nt query was compared with {{ "{:,}".format(sequence_count) }} local GENCODE FASTA records.</p></div>
+    <div class="result-metric"><span>Longest exact match</span><strong>{{ match_length }}</strong><small>nucleotides</small></div>
+  </div>
+</section>
+
+<section class="section shell result-layout homology-results-layout">
+  <aside class="result-sidebar">
+    <p class="section-kicker">Query sequence</p>
+    <div class="sequence-preview"><code>{{ query }}</code><button class="copy-button" type="button" data-copy="{{ query }}">Copy query</button></div>
+    <div class="notice"><strong>FASTA search</strong><p>This first step finds the longest exact query segment present in the local FASTA collection. BLAST is available only after you open a selected gene record.</p></div>
+    <a class="button button-secondary button-full" href="{{ url_for('home') }}">New search</a>
+  </aside>
+  <div class="result-main">
+    <div class="table-toolbar"><div><p class="section-kicker">Tied best FASTA matches</p><h2>{{ matches|length }} gene record{{ '' if matches|length == 1 else 's' }}</h2></div><label class="filter-field"><span class="sr-only">Filter matches</span><input type="search" placeholder="Filter by gene or location" data-card-filter></label></div>
+    {% if matches %}
+      <div class="match-list" data-filter-grid>
+        {% for item in matches %}
+          <article class="match-card match-card-preview" data-filter-card data-search-text="{{ item.gene }} {{ item.gene_name }} {{ item.gene_type }} {{ item.location }} {{ item.ensembl_transcripts|join(' ') }} {{ item.refseq_nr|join(' ') }}">
+            <div class="match-rank">{{ '%02d'|format(loop.index) }}</div>
+            <div class="match-card-content">
+              <span class="mono-label">{{ item.gene }}</span>
+              <h3>{{ item.gene_name }}</h3>
+              <p>{{ item.gene_type|replace('_', ' ') }} · {{ item.location }}</p>
+              <p class="fasta-match-position">FASTA position {{ item.match_start }}–{{ item.match_end }} · {{ item.match|length }}-nt exact match</p>
+              <code>{{ item.match }}</code>
+              {% if item.ensembl_transcripts or item.refseq_nr %}<p class="transcript-list"><strong>Transcripts:</strong> {{ (item.ensembl_transcripts + item.refseq_nr)|join(', ') }}</p>{% endif %}
+              <details class="match-sequence-preview">
+                <summary>Preview matched FASTA context</summary>
+                <div>
+                  <span>Matched sequence context</span>
+                  <code>{{ item.context|replace(item.match, '<mark>' ~ item.match ~ '</mark>')|safe }}</code>
+                </div>
+              </details>
+            </div>
+            <a class="match-arrow match-arrow-link" href="{{ url_for('homology_gene', gene=item.gene, query=query, match=item.match) }}" aria-label="Open selected FASTA record"><span aria-hidden="true">→</span></a>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="empty-filter" data-filter-empty hidden>No gene records match that filter.</p>
+    {% else %}
+      <div class="empty-state"><span>0</span><div><h2>No exact FASTA match of three or more bases</h2><p>Try a longer sequence or verify that it uses the expected human reference context.</p></div></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

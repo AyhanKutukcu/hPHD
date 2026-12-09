@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.gene_name if record else gene }} Full-gene BLASTN · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> Full-gene BLASTN</p><h1>{{ record.gene_name if record else gene }} alignments.</h1><p>The complete {{ "{:,}".format(query_length) }}-nt FASTA record was used as the query against {{ "{:,}".format(sequence_count) }} local GENCODE pseudogene loci{% if parent_gene_count %} and {{ parent_gene_count }} parent genes{% endif %}.</p></div>
+    <div class="result-metric"><span>Homologous loci</span><strong>{{ rows|rejectattr('same_locus')|map(attribute='gene')|unique|list|length }}</strong><small>{{ search_method }} · full FASTA query</small></div>
+  </div>
+</section>
+
+<section class="section shell">
+  {% if not search_error and rows %}
+    <div class="table-toolbar"><div><p class="section-kicker">Where this locus differs from its paralogs</p><h2>Gene-specific regions</h2></div><div class="result-metric result-metric-inline"><span>Discriminating bases</span><strong>{{ "{:,}".format(specific_base_count) }}</strong><small>of {{ "{:,}".format(query_length) }} nt</small></div></div>
+    <p class="blast-summary-hint">Positions where the reported paralogs <strong>disagree</strong> with this locus are the only places PCR can tell them apart. The bands below mark the longest such stretches — these are where the primer designer anchors 3′ ends.</p>
+
+    <div class="specificity-map">
+      <div class="specificity-track">
+        {% for segment in segments %}
+          <div class="specificity-band specificity-{{ segment.score|specificity_label }}"
+               style="left:{{ (segment.start / query_length * 100)|round(3) }}%; width:{{ (segment.length / query_length * 100)|round(3) }}%;"
+               title="{{ segment.start }}–{{ segment.end }} ({{ segment.length }} nt, {{ '%.0f'|format(segment.score * 100) }}% discriminating)"></div>
+        {% endfor %}
+      </div>
+      <div class="specificity-scale"><span>1</span><span>{{ "{:,}".format(query_length // 2) }}</span><span>{{ "{:,}".format(query_length) }}</span></div>
+      <div class="specificity-legend">
+        <span><i class="legend-swatch specificity-high"></i>High (≥60% differ)</span>
+        <span><i class="legend-swatch specificity-moderate"></i>Moderate (30–60%)</span>
+        <span><i class="legend-swatch specificity-low"></i>Low (&lt;30%)</span>
+        <span class="specificity-legend-note">{{ segments|length }} stretch{{ '' if segments|length == 1 else 'es' }} of ≥12 nt shown</span>
+      </div>
+    </div>
+
+    {% if segments %}
+      <div class="table-wrap segment-table-wrap">
+        <table class="data-table segment-table">
+          <thead><tr><th>#</th><th>Region (nt)</th><th>Length</th><th>Discriminating</th><th>Use</th></tr></thead>
+          <tbody>
+            {% for segment in segments[:8] %}
+              <tr>
+                <td><strong>{{ '%02d'|format(loop.index) }}</strong></td>
+                <td><code>{{ "{:,}".format(segment.start) }}–{{ "{:,}".format(segment.end) }}</code></td>
+                <td>{{ segment.length }} nt</td>
+                <td><span class="specificity-badge specificity-{{ segment.score|specificity_label }}">{{ '%.0f'|format(segment.score * 100) }}%</span></td>
+                <td class="segment-use">{% if segment.score >= 0.6 %}Strong 3′ anchor for a gene-specific primer{% elif segment.score >= 0.3 %}Usable, verify the 3′ end{% else %}Weak — prefer a stronger region{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  {% endif %}
+
+  <div class="table-toolbar blast-toolbar" style="margin-top:44px;"><div><p class="section-kicker">Sequences producing significant alignments</p><h2>BLASTN summary</h2></div><div class="toolbar-actions"><a class="button button-primary" href="{{ url_for('primer_design', gene=gene, query=source_query, match=source_match) }}">Primer designer →</a><a class="button button-secondary" href="{{ url_for('homology_gene', gene=gene, query=source_query, match=source_match) }}">Back to FASTA record</a><a class="button button-secondary" href="{{ url_for('download_fasta', gene=gene) }}">Download FASTA ↓</a></div></div>
+
+  {% if search_error %}
+    <div class="empty-state"><span>!</span><div><h2>Full-gene BLASTN could not be completed</h2><p>{{ search_error }}</p></div></div>
+  {% elif rows %}
+    <p class="blast-summary-hint">One row per locus: query cover joins all aligned blocks, E-value and identity come from the best block. Open <strong>Alignment</strong> on any row for every block of that locus; differing bases are highlighted, dots mark identities. The alignment opens full width directly under its row.</p>
+    <div class="table-wrap blast-table-wrap">
+      <table class="data-table blast-table" data-sort-table>
+        <colgroup><col class="blast-col-desc"><col><col><col><col><col class="blast-col-action"></colgroup>
+        <thead><tr><th><button type="button" data-sort="0">Description <span>↕</span></button></th><th><button type="button" data-sort="1" data-sort-type="number">Query cover <span>↕</span></button></th><th><button type="button" data-sort="2" data-sort-type="number">E-value <span>↕</span></button></th><th><button type="button" data-sort="3" data-sort-type="number" title="Identity of the best-scoring block">Max identity <span>↕</span></button></th><th><button type="button" data-sort="4" data-sort-type="number">Acc. length <span>↕</span></button></th><th>Alignment</th></tr></thead>
+        <tbody data-table-body>
+          {% for row in rows %}
+            <tr data-table-row data-row-id="{{ loop.index }}">
+              <td><div class="blast-hit-name"><strong>{{ row.gene_name }}</strong><small>{{ row.gene }} · {{ row.gene_type|replace('_', ' ') }}{% if row.hsp_count > 1 %} · {{ row.hsp_count }} aligned blocks{% endif %}</small>{% if row.same_locus %}<small class="same-locus-flag" title="This hit is the query locus itself or another annotation over the same genomic bases. It is shown for completeness but excluded from the specificity map.">Same genomic locus · excluded from specificity</small>{% endif %}{% if row.intra_count %}<small class="same-locus-flag" title="Blocks of this gene that align to a different part of the same gene (internal duplication). They compete for primers like a paralogue does.">{{ row.intra_count }} duplicated block{{ 's' if row.intra_count != 1 }} within this gene · counted as competing sequence</small>{% endif %}</div></td>
+              <td data-sort-value="{{ row.query_coverage }}"><span class="metric-pill">{{ '%.1f'|format(row.query_coverage) }}%</span></td>
+              <td data-sort-value="{{ row.e_value }}"><code>{{ row.e_value }}</code></td>
+              <td data-sort-value="{{ row.identity }}">{{ '%.1f'|format(row.identity) }}%</td>
+              <td data-sort-value="{{ row.sequence_length or 0 }}">{{ "{:,}".format(row.sequence_length) if row.sequence_length else '—' }}</td>
+              <td><button class="alignment-button" type="button" data-alignment-toggle="{{ loop.index }}" aria-expanded="false">View <i aria-hidden="true"></i></button></td>
+            </tr>
+            <tr class="blast-alignment-row" data-alignment-panel="{{ loop.index }}" hidden>
+              <td colspan="6">
+                <div class="pairwise-report">
+                  <div class="pairwise-description"><strong>&gt;{{ row.gene_name }} · {{ row.gene_type|replace('_', ' ') }}</strong><span>Sequence ID: {{ row.gene }}{% if row.sequence_length %} · Length: {{ "{:,}".format(row.sequence_length) }} nt{% endif %}</span>{% if row.hsp_count > 1 %}<span>{{ row.hsp_count }} aligned blocks · total score {{ '%.1f'|format(row.total_score) }} bits · query cover {{ '%.1f'|format(row.query_coverage) }}%</span>{% endif %}</div>
+                  {% for hsp in row.hsps %}
+                  <div class="pairwise-hsp">
+                    <div class="pairwise-metrics">
+                      {% if row.hsp_count > 1 %}<p class="pairwise-hsp-title"><strong>Block {{ loop.index }} of {{ row.hsp_count }}</strong> · Query {{ hsp.query_start }}–{{ hsp.query_end }} · Subject {{ hsp.subject_start }}–{{ hsp.subject_end }}{% if hsp.same_locus %} · same genomic locus{% elif hsp.intra_locus %} · duplicated block within this gene{% endif %}</p>{% else %}<p>Range: {{ hsp.subject_start }} to {{ hsp.subject_end }}</p>{% endif %}
+                      <p><strong>Score:</strong> {{ '%.1f'|format(hsp.bit_score) }} bits ({{ hsp.raw_score }}), <strong>Expect:</strong> {{ hsp.e_value }}</p>
+                      <p><strong>Identities:</strong> {{ hsp.identity_count }}/{{ hsp.alignment_length }} ({{ '%.1f'|format(hsp.identity) }}%), <strong>Gaps:</strong> {{ hsp.gaps }}/{{ hsp.alignment_length }} ({{ '%.1f'|format((hsp.gaps / hsp.alignment_length * 100) if hsp.alignment_length else 0) }}%), <strong>Strand:</strong> {{ hsp.query_strand }}/{{ hsp.subject_strand }}</p>
+                      {% if loop.first %}<p class="pairwise-key"><b class="mm">ATGC</b> = base differs from this locus (usable for discrimination) · <span>.</span> = identical</p>{% endif %}
+                    </div>
+                    <div class="pairwise-blocks" aria-label="Pairwise alignment with dots marking identities">
+                      {% for block in hsp.pairwise_blocks %}
+                        <div class="pairwise-line"><span>Query</span><b>{{ block.query_start }}</b><code>{{ block.query_sequence }}</code><b>{{ block.query_end }}</b></div>
+                        <div class="pairwise-line"><span>Sbjct</span><b>{{ block.subject_start }}</b><code>{{ block.subject_sequence|mark_mismatches }}</code><b>{{ block.subject_end }}</b></div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  {% else %}
+    <div class="empty-state"><span>0</span><div><h2>No significant full-gene alignment</h2><p>No local pseudogene locus passed the current BLASTN reporting threshold.</p></div></div>
+  {% endif %}
+
+  <div class="security-note"><span>i</span><p><strong>Local full-gene BLASTN</strong>The selected gene’s complete FASTA sequence is searched only after this page is opened. The first sequence-search step does not run BLAST.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Research Resources · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div><p class="eyebrow"><span></span> External references</p><h1>Research resources.</h1></div>
+    <p>Trusted genome, sequence, disease and literature resources for extending the database workflow.</p>
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="resource-toolbar">
+    <div><p class="section-kicker">Reference directory</p><h2>Continue your investigation</h2></div>
+    <label class="filter-field"><span class="sr-only">Filter resources</span><input type="search" placeholder="Filter resources" data-card-filter></label>
+  </div>
+  <div class="resource-grid" data-filter-grid>
+    {% for item in resources %}
+      <a class="resource-card" href="{{ item.url }}" target="_blank" rel="noopener" data-filter-card data-search-text="{{ item.name }} {{ item.category }} {{ item.description }}">
+        <span class="resource-category">{{ item.category }}</span>
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.description }}</p>
+        <span class="resource-arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+  </div>
+  <p class="empty-filter" data-filter-empty hidden>No resources match that filter.</p>
+</section>
+{% endblock %}

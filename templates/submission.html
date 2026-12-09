@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Submit a Primer Pair · Human Pseudogenes and Homology Database{% endblock %}
+
+{% macro value(name, default='') %}{{ request.form.get(name, default) }}{% endmacro %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div>
+      <p class="eyebrow"><span></span> Community contribution</p>
+      <h1>Submit a primer pair.</h1>
+    </div>
+    <p>Share a pseudogene-aware primer pair for a human gene. The project team reviews every submission before it is added to the curated dataset.</p>
+  </div>
+</section>
+
+<section class="section shell form-layout">
+  <aside class="form-aside">
+    <p class="section-kicker">Before you submit</p>
+    <h2>What makes a record reviewable.</h2>
+    <ol class="compact-steps">
+      <li><span>1</span><p><strong>The primer pair</strong><br>Gene, both sequences 5′→3′ and the expected product size</p></li>
+      <li><span>2</span><p><strong>Its evidence</strong><br>PMID or DOI for published pairs; cycling conditions for in-house pairs</p></li>
+      <li><span>3</span><p><strong>How it was validated</strong><br>Sanger confirmation is the strongest evidence of gene specificity</p></li>
+    </ol>
+    <div class="notice"><strong>Review and privacy</strong><p>Submissions are e-mailed to the project team and stored on this server for review. Your name, institution and e-mail are used only to review the record, contact you and credit you if it is published; they are not shared with third parties. Accepted primer records are released under CC BY 4.0 with the next data release.</p></div>
+  </aside>
+
+  <form class="panel-form" method="post" action="{{ url_for('submission') }}" novalidate>
+    {% if errors %}
+      <div class="flash flash-error form-errors" role="alert">
+        <span><strong>Please correct the following:</strong></span>
+        <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+    <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="form-section-heading"><span>01</span><div><h2>Contributor</h2><p>Required. How the project team can identify, contact and credit you.</p></div></div>
+    <div class="field-grid">
+      <label class="field"><span>Name *</span><input name="name" autocomplete="name" required value="{{ value('name') }}"></label>
+      <label class="field"><span>Institution *</span><input name="institution" autocomplete="organization" required value="{{ value('institution') }}"></label>
+    </div>
+    <label class="field field-spaced"><span>Email *</span><input type="email" name="email" autocomplete="email" required value="{{ value('email') }}"></label>
+
+    <div class="form-section-heading"><span>02</span><div><h2>Primer pair</h2><p>Sequences 5′→3′; spaces and dashes are removed automatically.</p></div></div>
+    <div class="field-grid">
+      <label class="field"><span>Gene symbol (HGNC) *</span><input name="gene" required placeholder="e.g. PKD1" value="{{ value('gene') }}"></label>
+      <label class="field"><span>Primer pair name</span><input name="primer_name" placeholder="e.g. PKD1-LR-1" value="{{ value('primer_name') }}"></label>
+      <label class="field"><span>Forward primer 5′→3′ *</span><input name="forward" required spellcheck="false" placeholder="15–60 nt" value="{{ value('forward') }}"></label>
+      <label class="field"><span>Reverse primer 5′→3′ *</span><input name="reverse" required spellcheck="false" placeholder="15–60 nt" value="{{ value('reverse') }}"></label>
+      <label class="field"><span>Expected product size (bp)</span><input name="amplicon_bp" inputmode="numeric" placeholder="e.g. 4200" value="{{ value('amplicon_bp') }}"></label>
+      <label class="field"><span>Target region</span><input name="target" placeholder="e.g. exons 1–33, intron 21" value="{{ value('target') }}"></label>
+      <label class="field"><span>Genome build</span><input name="genome_build" value="{{ value('genome_build', 'GRCh38') }}"></label>
+      <label class="field"><span>Pseudogenes discriminated against</span><input name="pseudogenes" placeholder="e.g. PKD1P1–PKD1P6" value="{{ value('pseudogenes') }}"></label>
+    </div>
+
+    <div class="form-section-heading"><span>03</span><div><h2>Evidence and validation</h2><p>Published pairs need a PMID or DOI; in-house pairs need cycling conditions.</p></div></div>
+    <label class="field"><span>Validation status *</span>
+      <select name="validation" required>
+        <option value="">Choose one</option>
+        {% for key, label in validation_choices.items() %}<option value="{{ key }}" {{ 'selected' if request.form.get('validation') == key else '' }}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="field-grid field-spaced">
+      <label class="field"><span>PMID</span><input name="pmid" inputmode="numeric" placeholder="e.g. 25531466" value="{{ value('pmid') }}"></label>
+      <label class="field"><span>DOI</span><input name="doi" placeholder="e.g. 10.1002/humu.10080" value="{{ value('doi') }}"></label>
+    </div>
+    <label class="field field-spaced"><span>PCR cycling conditions</span><textarea name="pcr_conditions" rows="3" placeholder="e.g. 94 °C 1 min; 30 × (94 °C 30 s, 63 °C 30 s, 72 °C 3 min); 72 °C 7 min">{{ value('pcr_conditions') }}</textarea></label>
+    <label class="field field-spaced"><span>Comments</span><textarea name="comments" rows="4" placeholder="Polymerase, additives, known limitations, anything a reviewer should know">{{ value('comments') }}</textarea></label>
+
+    <label class="consent-field field-spaced">
+      <input type="checkbox" name="licence_consent" value="yes" {{ 'checked' if request.form.get('licence_consent') else '' }} required>
+      <span>I agree that, if accepted, this primer record may be published in hPHD under the <a href="{{ release.licence.url }}" target="_blank" rel="noopener">{{ release.licence.name }}</a> licence, crediting me as contributor. *</span>
+    </label>
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Submit primer pair <span aria-hidden="true">→</span></button>
+      <button class="button button-secondary" type="reset">Clear form</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Protocol · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div><p class="eyebrow"><span></span> Methods</p><h1>How this database reaches its answers.</h1></div>
+    <p>Every step below runs locally on the machine serving this site. Nothing is inferred from a model unless the page says so, and where a heuristic is used it is named as one.</p>
+  </div>
+</section>
+
+<section class="section shell protocol-body">
+
+  <div class="form-section-heading"><span>01</span><div><h2>Reference set construction</h2><p>GENCODE v50 · GRCh38.p14</p></div></div>
+  <p>Pseudogene loci are extracted from the GENCODE Human Release 50 comprehensive annotation, retaining every entry whose <code>gene_type</code> matches a pseudogene biotype — <em>processed</em>, <em>unprocessed</em>, <em>unitary</em>, <em>transcribed</em> and the immunoglobulin/T-cell receptor pseudogene classes. Genomic intervals are taken at gene level and the sequence is sliced from the GRCh38.p14 primary assembly in <strong>gene orientation</strong>: loci annotated on the minus strand are reverse-complemented, so a record always reads 5′→3′ with respect to its own annotation.</p>
+  <p>The current build holds <strong>14,702 loci / 41,493,729 bp</strong>, with a median locus of 703 bp and a long right tail (p95 ≈ 10.8 kb). That distribution matters downstream: most loci are too short to contain a long-range amplicon on their own, which is why the primer designer reaches into flanking genomic sequence (step 05).</p>
+
+  <div class="form-section-heading"><span>02</span><div><h2>Step 1 — exact-substring homology</h2><p>Deterministic, alignment-free</p></div></div>
+  <p>The first search does <em>not</em> run BLAST. It reports the <strong>longest exact substring</strong> shared between the submitted query and the local FASTA collection, together with every locus achieving that length. Being exact and alignment-free, the result is fully reproducible and carries no scoring-matrix or gap-penalty assumptions.</p>
+  <p>Implementation: all records are concatenated into a single searchable string separated by a character that cannot occur in sequence, so a match can never span two loci. The longest shared substring is then located by binary search on length using the C-level substring primitive — "does a substring of length L occur anywhere" is monotonic in L, so the maximum is found in a handful of probes rather than by walking every base in the interpreter. A budget-bounded fallback to an exhaustive suffix-automaton scan preserves exactness for pathological queries.</p>
+
+  <div class="form-section-heading"><span>03</span><div><h2>Step 2 — full-gene BLASTN</h2><p>NCBI BLAST+ against a local database</p></div></div>
+  <p>Opening a locus and requesting BLAST uses that record's <strong>complete FASTA sequence</strong> as the query against a local <code>makeblastdb</code> nucleotide database built from the same 14,702 records. Parameters: <code>-task blastn</code>, <code>-dust no</code>, <code>-soft_masking false</code>, <code>-evalue 10</code>, up to 20 HSPs per subject (homology between a gene and its pseudogene is often split into several blocks); the {{ paralog_limit }} best-scoring paralogous loci are kept. The database holds the pseudogene loci together with the parent genes of the curated primer set, so a design for a functional gene is profiled against its own pseudogenes, and a pseudogene design against its parent. Masking is disabled deliberately — repeat-masking a pseudogene query would suppress precisely the homology under investigation.</p>
+  <p>Because the query locus is itself part of the database, BLAST always returns it as a perfect hit, and GENCODE also annotates some pseudogenes inside or across one another. Hits that are the query record itself, or whose aligned span lies on the same genomic bases as the query (≥ 50% overlap of the aligned span on the same chromosome), are therefore listed for completeness but <strong>excluded from the specificity map</strong>: they are the very DNA a primer anneals to, not a competing paralogue.</p>
+  <p>Hits are rendered as a BLAST-style pairwise report with dots marking identities, so every position where a paralogue <em>differs</em> is visible as a literal character.</p>
+
+  <div class="form-section-heading"><span>04</span><div><h2>Step 3 — specificity profiling</h2><p>Per-position discrimination from the alignment table</p></div></div>
+  <p>Each reported HSP is walked base by base to build a per-position score across the query locus. A primer is defeated by its <strong>closest</strong> competitor, not by the average one — a pseudogene identical at a primer site amplifies however many divergent relatives also align there — so each position is scored against every competing alignment separately and the <strong>minimum</strong> is kept. Against one alignment, a base that differs scores 1.0; a shared base earns partial credit for differences within one primer footprint around it (±10 nt, saturating at 3 mismatches). Positions with no paralogue coverage score 1.0 — no locally known homologue could compete with a primer seated there. "Discriminating bases" on the BLAST page counts the positions scoring 1.0: every aligned competitor differs at that base or is already defeated within the primer footprint around it.</p>
+  <p>When even the best window scores below 0.15 on its primer bands, the closest competitor is effectively identical wherever a primer could sit (for example <em>SMN1</em> and <em>SMN2</em>, 99.9% identical over the whole locus). The designer still reports the best pair but states that it will probably amplify that competitor and that such copies need a variant-level assay (allele-specific PCR, restriction digest, MLPA or digital PCR).</p>
+  <p>Regions are then called on the <strong>density</strong> of discriminating positions in a sliding 30-nt window, not on runs of consecutive differences. Divergence between a gene and its pseudogene is scattered single bases; requiring consecutive differing positions finds essentially nothing on real data. Each region is reported as the probability that a primer's terminal 5 nt covers at least one discriminating base, <code>1 − (1 − d)⁵</code> for window density <code>d</code>, which is the quantity that actually governs allele-specific extension.</p>
+
+  <div class="form-section-heading"><span>05</span><div><h2>Step 4 — nested assay design</h2><p>Fixed layout, automatic target</p></div></div>
+  <p>The assay layout is not user-selectable. Round 1 is a <strong>long-range outer pair</strong> spanning as much as the available sequence allows up to 20,000 bp; round 2 is an <strong>inner pair whose product is always 500–900 bp</strong>, nested inside round 1 and centred on the most discriminating window.</p>
+  <p>Because most loci are shorter than a long-range amplicon, the outer pair is placed on a canvas that extends beyond the locus: flanking GRCh38 sequence is read by byte offset through the FASTA <code>.fai</code> index, reverse-complemented when the locus is on the minus strand. Flanking sequence carries no paralogue alignment and therefore scores as fully specific — which is both literally true of the local homology table and the reason unique flanking sequence is where a pseudogene-aware long-range PCR belongs.</p>
+  <p>Candidates are hard-filtered on Tm, GC and terminal-repeat runs, then ranked with 3′-end specificity weighted above mean specificity, since a 3′ mismatch is what blocks extension. Where a round 1 primer already sits close enough to yield a valid 500–900 bp product on its own, it is reused and only the single missing oligo is designed (<strong>hemi-nested</strong>).</p>
+  <div class="notice"><strong>Stated limits</strong><p>Tm is a Wallace-rule (≤ 13 nt) / GC-content approximation, not a nearest-neighbour calculation, and specificity is only ever as good as the local homology table it was learned from: it covers the {{ paralog_limit }} best paralogous pseudogene loci, not the parent genes or the rest of the genome. Hairpins, primer-dimers and genome-wide off-target products are assessed separately in the genome-wide check (step 5); confirm finalists experimentally before diagnostic use.</p></div>
+
+  <div class="form-section-heading" id="genome-check"><span>06</span><div><h2>Step 5 — genome-wide check</h2><p>Virtual PCR on GRCh38 with OligoScout</p></div></div>
+  <p>The local homology table only knows the 14,702 pseudogene loci, and flanking sequence is outside it. Every design is therefore checked against the whole GRCh38 primary assembly with <a href="https://oligoscout.org" target="_blank" rel="noopener">OligoScout</a>, which runs on the same server: nearest-neighbour Tm, hairpin and dimer checks for each primer, and an FM-index virtual PCR that reports every product either primer can form, single-primer products included.</p>
+  <p>The designer hands over up to {{ design_candidates }} ranked alternatives per round. A product counts as <strong>credible</strong> only if both binding sites melt within 5 °C of the primer's perfect-match Tm; primers with hundreds of genomic sites (repeats) are rejected. The page then recommends the highest-ranked pair whose only credible product is the intended one — and says so when that is not hPHD's first choice. If OligoScout cannot be reached, the check is reported as not evaluated rather than passed.</p>
+
+  <div class="form-section-heading"><span>07</span><div><h2>Step 6 — literature grounding</h2><p>Ψ Library retrieval</p></div></div>
+  <p>The assistant answers only from open-access full text harvested from Europe PMC, chunked into overlapping passages and indexed with SQLite FTS5 (BM25). Every stored article must contain, in its own full text, <em>pseudogene</em>, PCR, <em>primer</em> and at least one gene symbol; the check runs against the retrieved article rather than the search index.</p>
+  <p>A question is matched against that index <strong>before</strong> any model is contacted. If no single passage carries enough of the question's own content words, the request is refused in the application and no inference call is made. Answers must cite passages by number, and an answer citing nothing is displayed as unverified rather than as fact.</p>
+
+  <div class="form-section-heading" id="parameters"><span>08</span><div><h2>Parameters</h2><p>Every threshold used, read directly from the running code</p></div></div>
+  {% for group, rows in parameters %}
+    <div class="table-wrap parameter-table-wrap">
+      <table class="data-table parameter-table">
+        <thead><tr><th colspan="2">{{ group }}</th></tr></thead>
+        <tbody>{% for name, value in rows %}<tr><td><strong>{{ name }}</strong></td><td>{{ value }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  {% endfor %}
+
+  <div class="security-note"><span>i</span><p><strong>Reproducibility</strong>Sequence retrieval, homology search, specificity profiling and primer placement are deterministic: the same input, the same reference build and the same release ({{ release.version }}) return the same result. Only the literature assistant involves a language model, and its retrieval and refusal steps run locally.</p></div>
+</section>
+{% endblock %}

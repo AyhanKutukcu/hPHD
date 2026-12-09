@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="not-found"><div class="shell"><span>404</span><p class="section-kicker">Sequence interrupted</p><h1>We could not find that record.</h1><p>The page may have moved, or the requested gene does not have a local dataset.</p><a class="button button-primary" href="{{ url_for('home') }}">Return to database search →</a></div></section>
+{% endblock %}

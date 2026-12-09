@@ -1,0 +1,709 @@
+{
+ "ABCC6": {
+  "gene_id": "368",
+  "name": "ATP binding cassette subfamily C member 6",
+  "location": "16p13.11",
+  "aliases": [
+   "ABC34",
+   "ARA",
+   "EST349056",
+   "GACI2",
+   "MLP1",
+   "MOAT-E",
+   "MOATE",
+   "MRP6",
+   "PXE",
+   "PXE1",
+   "URG7"
+  ],
+  "summary": "The protein encoded by this gene is a member of the superfamily of ATP-binding cassette (ABC) transporters. ABC proteins transport various molecules across extra- and intra-cellular membranes. ABC genes are divided into seven distinct subfamilies (ABC1, MDR/TAP, MRP, ALD, OABP, GCN20, White). The encoded protein, a member of the MRP subfamily, is involved in multi-drug resistance. Mutations in this gene cause pseudoxanthoma elasticum. Alternatively spliced transcript variants that encode different proteins have been described for this gene. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/368",
+  "symbol": "ABCC6",
+  "genereviews": null
+ },
+ "ABCD1": {
+  "gene_id": "215",
+  "name": "ATP binding cassette subfamily D member 1",
+  "location": "Xq28",
+  "aliases": [
+   "ABC42",
+   "ALD",
+   "ALDP",
+   "AMN"
+  ],
+  "summary": "The protein encoded by this gene is a member of the superfamily of ATP-binding cassette (ABC) transporters. ABC proteins transport various molecules across extra- and intra-cellular membranes. ABC genes are divided into seven distinct subfamilies (ABC1, MDR/TAP, MRP, ALD, OABP, GCN20, White). This protein is a member of the ALD subfamily, which is involved in peroxisomal import of fatty acids and/or fatty acyl-CoAs in the organelle. All known peroxisomal ABC transporters are half transporters which require a partner half transporter molecule to form a functional homodimeric or heterodimeric transporter. This peroxisomal membrane protein is likely involved in the peroxisomal transport or catabolism of very long chain fatty acids. Defects in this gene have been identified as the underlying cause of adrenoleukodystrophy, an X-chromosome recessively inherited demyelinating disorder of the nervous system. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/215",
+  "symbol": "ABCD1",
+  "genereviews": null
+ },
+ "AK2": {
+  "gene_id": "204",
+  "name": "adenylate kinase 2",
+  "location": "1p35.1",
+  "aliases": [
+   "ADK2"
+  ],
+  "summary": "Adenylate kinases are involved in regulating the adenine nucleotide composition within a cell by catalyzing the reversible transfer of phosphate groups among adenine nucleotides. Three isozymes of adenylate kinase, namely 1, 2, and 3, have been identified in vertebrates; this gene encodes isozyme 2. Expression of these isozymes is tissue-specific and developmentally regulated. Isozyme 2 is localized in the mitochondrial intermembrane space and may play a role in apoptosis. Mutations in this gene are the cause of reticular dysgenesis. Alternate splicing results in multiple transcript variants. Pseudogenes of this gene are found on chromosomes 1 and 2.[provided by RefSeq, Nov 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/204",
+  "symbol": "AK2",
+  "genereviews": null
+ },
+ "ALG1": {
+  "gene_id": "56052",
+  "name": "ALG1 chitobiosyldiphosphodolichol beta-mannosyltransferase",
+  "location": "16p13.3",
+  "aliases": [
+   "CDG1K",
+   "HMAT1",
+   "HMT-1",
+   "HMT1",
+   "MT-1",
+   "Mat-1",
+   "hMat-1"
+  ],
+  "summary": "The enzyme encoded by this gene catalyzes the first mannosylation step in the biosynthesis of lipid-linked oligosaccharides. This gene is mutated in congenital disorder of glycosylation type Ik. [provided by RefSeq, Dec 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/56052",
+  "symbol": "ALG1",
+  "genereviews": null
+ },
+ "ANKRD11": {
+  "gene_id": "29123",
+  "name": "ankyrin repeat domain 11",
+  "location": "16q24.3",
+  "aliases": [
+   "ANCO-1",
+   "ANCO1",
+   "LZ16",
+   "T13"
+  ],
+  "summary": "This locus encodes an ankryin repeat domain-containing protein. The encoded protein inhibits ligand-dependent activation of transcription. Mutations in this gene have been associated with KBG syndrome, which is characterized by macrodontia, distinctive craniofacial features, short stature, skeletal anomalies, global developmental delay, seizures and intellectual disability. Alternatively spliced transcript variants have been described. Related pseudogenes exist on chromosomes 2 and X. [provided by RefSeq, Jan 2012]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/29123",
+  "symbol": "ANKRD11",
+  "genereviews": null
+ },
+ "ANOS1": {
+  "gene_id": "3730",
+  "name": "anosmin 1",
+  "location": "Xp22.31",
+  "aliases": [
+   "ADMLX",
+   "HH1",
+   "HHA",
+   "KAL",
+   "KAL1",
+   "KALIG-1",
+   "KMS",
+   "WFDC19"
+  ],
+  "summary": "Mutations in this gene cause the X-linked Kallmann syndrome. The encoded protein is similar in sequence to proteins known to function in neural cell adhesion and axonal migration. In addition, this cell surface protein is N-glycosylated and may have anti-protease activity. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3730",
+  "symbol": "ANOS1",
+  "genereviews": null
+ },
+ "ASL": {
+  "gene_id": "158",
+  "name": "adenylosuccinate lyase",
+  "location": "22q13.1",
+  "aliases": [
+   "AMPS",
+   "ASASE",
+   "ASL"
+  ],
+  "summary": "The protein encoded by this gene belongs to the lyase 1 family. It is an essential enzyme involved in purine metabolism, and catalyzes two non-sequential reactions in the de novo purine biosynthetic pathway: the conversion of succinylaminoimidazole carboxamide ribotide (SAICAR) to aminoimidazole carboxamide ribotide (AICAR) and the conversion of adenylosuccinate (S-AMP) to adenosine monophosphate (AMP). Mutations in this gene are associated with adenylosuccinase deficiency (ADSLD), a disorder marked with psychomotor retardation, epilepsy or autistic features. Alternatively spliced transcript variants have been found for this gene. [provided by RefSeq, Dec 2015]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/158",
+  "symbol": "ASL",
+  "genereviews": null
+ },
+ "ASS1": {
+  "gene_id": "445",
+  "name": "argininosuccinate synthase 1",
+  "location": "9q34.11",
+  "aliases": [
+   "ASS",
+   "CTLN1"
+  ],
+  "summary": "The protein encoded by this gene catalyzes the penultimate step of the arginine biosynthetic pathway. There are approximately 10 to 14 copies of this gene including the pseudogenes scattered across the human genome, among which the one located on chromosome 9 appears to be the only functional gene for argininosuccinate synthetase. Mutations in the chromosome 9 copy of this gene cause citrullinemia. Two transcript variants encoding the same protein have been found for this gene. [provided by RefSeq, Aug 2012]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/445",
+  "symbol": "ASS1",
+  "genereviews": null
+ },
+ "BMPR1A": {
+  "gene_id": "657",
+  "name": "bone morphogenetic protein receptor type 1A",
+  "location": "10q23.2",
+  "aliases": [
+   "10q23del",
+   "ACVRLK3",
+   "ALK-3",
+   "ALK3",
+   "BMPR-1A",
+   "CD292",
+   "SKR5"
+  ],
+  "summary": "The bone morphogenetic protein (BMP) receptors are a family of transmembrane serine/threonine kinases that include the type I receptors BMPR1A and BMPR1B and the type II receptor BMPR2. These receptors are also closely related to the activin receptors, ACVR1 and ACVR2. The ligands of these receptors are members of the TGF-beta superfamily. TGF-betas and activins transduce their signals through the formation of heteromeric complexes with 2 different types of serine (threonine) kinase receptors: type I receptors of about 50-55 kD and type II receptors of about 70-80 kD. Type II receptors bind ligands in the absence of type I receptors, but they require their respective type I receptors for signaling, whereas type I receptors require their respective type II receptors for ligand binding. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/657",
+  "symbol": "BMPR1A",
+  "genereviews": null
+ },
+ "CA5A": {
+  "gene_id": "763",
+  "name": "carbonic anhydrase 5A",
+  "location": "16q24.2",
+  "aliases": [
+   "CA5",
+   "CA5AD",
+   "CAV",
+   "CAVA",
+   "GS1-21A4.1"
+  ],
+  "summary": "Carbonic anhydrases (CAs) are a large family of zinc metalloenzymes that catalyze the reversible hydration of carbon dioxide. They participate in a variety of biological processes, including respiration, calcification, acid-base balance, bone resorption, and the formation of aqueous humor, cerebrospinal fluid, saliva, and gastric acid. They show extensive diversity in tissue distribution and in their subcellular localization. CA VA is localized in the mitochondria and expressed primarily in the liver. It may play an important role in ureagenesis and gluconeogenesis. CA5A gene maps to chromosome 16q24.3 and an unprocessed pseudogene has been assigned to 16p12-p11.2. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/763",
+  "symbol": "CA5A",
+  "genereviews": null
+ },
+ "CDC42": {
+  "gene_id": "998",
+  "name": "cell division cycle 42",
+  "location": "1p36.12",
+  "aliases": [
+   "CDC42Hs",
+   "G25K",
+   "TKS"
+  ],
+  "summary": "The protein encoded by this gene is a small GTPase of the Rho-subfamily, which regulates signaling pathways that control diverse cellular functions including cell morphology, migration, endocytosis and cell cycle progression. This protein is highly similar to Saccharomyces cerevisiae Cdc 42, and is able to complement the yeast cdc42-1 mutant. The product of oncogene Dbl was reported to specifically catalyze the dissociation of GDP from this protein. This protein could regulate actin polymerization through its direct binding to Neural Wiskott-Aldrich syndrome protein (N-WASP), which subsequently activates Arp2/3 complex. Alternative splicing of this gene results in multiple transcript variants. Pseudogenes of this gene have been identified on chromosomes 3, 4, 5, 7, 8 and 20. [provided by RefSeq, Apr 2013]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/998",
+  "symbol": "CDC42",
+  "genereviews": null
+ },
+ "CEL": {
+  "gene_id": "1056",
+  "name": "carboxyl ester lipase",
+  "location": "9q34.13",
+  "aliases": [
+   "BAL",
+   "BSDL",
+   "BSSL",
+   "CELL",
+   "CEase",
+   "FAP",
+   "FAPP",
+   "MODY8"
+  ],
+  "summary": "The protein encoded by this gene is a glycoprotein secreted from the pancreas into the digestive tract and from the lactating mammary gland into human milk. The physiological role of this protein is in cholesterol and lipid-soluble vitamin ester hydrolysis and absorption. This encoded protein promotes large chylomicron production in the intestine. Also its presence in plasma suggests its interactions with cholesterol and oxidized lipoproteins to modulate the progression of atherosclerosis. In pancreatic tumoral cells, this encoded protein is thought to be sequestrated within the Golgi compartment and is probably not secreted. This gene contains a variable number of tandem repeat (VNTR) polymorphism in the coding region that may influence the function of the encoded protein. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/1056",
+  "symbol": "CEL",
+  "genereviews": null
+ },
+ "CFH": {
+  "gene_id": "3075",
+  "name": "complement factor H",
+  "location": "1q31.3",
+  "aliases": [
+   "AHUS1",
+   "AMBP1",
+   "ARMD4",
+   "ARMS1",
+   "CFHL3",
+   "FH",
+   "FHL1",
+   "HF",
+   "HF1",
+   "HF2",
+   "HUS"
+  ],
+  "summary": "This gene is a member of the Regulator of Complement Activation (RCA) gene cluster and encodes a protein with twenty short consensus repeat (SCR) domains. This protein is secreted into the bloodstream and has an essential role in the regulation of complement activation, restricting this innate defense mechanism to microbial infections. Mutations in this gene have been associated with hemolytic-uremic syndrome (HUS) and chronic hypocomplementemic nephropathy. Alternate transcriptional splice variants, encoding different isoforms, have been characterized. [provided by RefSeq, Oct 2011]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3075",
+  "symbol": "CFH",
+  "genereviews": null
+ },
+ "CFTR": {
+  "gene_id": "1080",
+  "name": "CF transmembrane conductance regulator",
+  "location": "7q31.2",
+  "aliases": [
+   "ABC35",
+   "ABCC7",
+   "CF",
+   "CFTR/MRP",
+   "MRP7",
+   "TNR-CFTR",
+   "dJ760C5.1"
+  ],
+  "summary": "This gene encodes a member of the ATP-binding cassette (ABC) transporter superfamily. The encoded protein functions as a chloride channel, making it unique among members of this protein family, and controls ion and water secretion and absorption in epithelial tissues. Channel activation is mediated by cycles of regulatory domain phosphorylation, ATP-binding by the nucleotide-binding domains, and ATP hydrolysis. Mutations in this gene cause cystic fibrosis, the most common lethal genetic disorder in populations of Northern European descent. The most frequently occurring mutation in cystic fibrosis, DeltaF508, results in impaired folding and trafficking of the encoded protein. Multiple pseudogenes have been identified in the human genome. [provided by RefSeq, Aug 2017]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/1080",
+  "symbol": "CFTR",
+  "genereviews": null
+ },
+ "CHEK2": {
+  "gene_id": "11200",
+  "name": "checkpoint kinase 2",
+  "location": "22q12.1",
+  "aliases": [
+   "CDS1",
+   "CHK2",
+   "HuCds1",
+   "LFS2",
+   "PP1425",
+   "RAD53",
+   "TPDS4",
+   "hCds1"
+  ],
+  "summary": "In response to DNA damage and replication blocks, cell cycle progression is halted through the control of critical cell cycle regulators. The protein encoded by this gene is a cell cycle checkpoint regulator and putative tumor suppressor. It contains a forkhead-associated protein interaction domain essential for activation in response to DNA damage and is rapidly phosphorylated in response to replication blocks and DNA damage. When activated, the encoded protein is known to inhibit CDC25C phosphatase, preventing entry into mitosis, and has been shown to stabilize the tumor suppressor protein p53, leading to cell cycle arrest in G1. In addition, this protein interacts with and phosphorylates BRCA1, allowing BRCA1 to restore survival after DNA damage. Mutations in this gene have been linked with Li-Fraumeni syndrome, a highly penetrant familial cancer phenotype usually associated with inherited mutations in TP53. Also, mutations in this gene are thought to confer a predisposition to sarcomas, breast cancer, and brain tumors. This nuclear protein is a member of the CDS1 subfamily of serine/threonine protein kinases. Several transcript variants encoding different isoforms have been found for this gene. [provided by RefSeq, Apr 2012]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/11200",
+  "symbol": "CHEK2",
+  "genereviews": null
+ },
+ "CORO1A": {
+  "gene_id": "11151",
+  "name": "coronin 1A",
+  "location": "16p11.2",
+  "aliases": [
+   "CLABP",
+   "CLIPINA",
+   "HCORO1",
+   "IMD8",
+   "TACO",
+   "p57"
+  ],
+  "summary": "This gene encodes a member of the WD repeat protein family. WD repeats are minimally conserved regions of approximately 40 amino acids typically bracketed by gly-his and trp-asp (GH-WD), which may facilitate formation of heterotrimeric or multiprotein complexes. Members of this family are involved in a variety of cellular processes, including cell cycle progression, signal transduction, apoptosis, and gene regulation. Alternative splicing results in multiple transcript variants. A related pseudogene has been defined on chromosome 16. [provided by RefSeq, Sep 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/11151",
+  "symbol": "CORO1A",
+  "genereviews": null
+ },
+ "CRYBB2": {
+  "gene_id": "1415",
+  "name": "crystallin beta B2",
+  "location": "22q11.23",
+  "aliases": [
+   "CCA2",
+   "CRYB2",
+   "CRYB2A",
+   "CTRCT3",
+   "D22S665"
+  ],
+  "summary": "Crystallins are separated into two classes: taxon-specific, or enzyme, and ubiquitous. The latter class constitutes the major proteins of vertebrate eye lens and maintains the transparency and refractive index of the lens. Since lens central fiber cells lose their nuclei during development, these crystallins are made and then retained throughout life, making them extremely stable proteins. Mammalian lens crystallins are divided into alpha, beta, and gamma families; beta and gamma crystallins are also considered as a superfamily. Alpha and beta families are further divided into acidic and basic groups. Seven protein regions exist in crystallins: four homologous motifs, a connecting peptide, and N- and C-terminal extensions. Beta-crystallins, the most heterogeneous, differ by the presence of the C-terminal extension (present in the basic group, none in the acidic group). Beta-crystallins form aggregates of different sizes and are able to self-associate to form dimers or to form heterodimers with other beta-crystallins. This gene, a beta basic group member, is part of a gene cluster with beta-A4, beta-B1, and beta-B3. A chain-terminating mutation was found to cause type 2 cerulean cataracts. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/1415",
+  "symbol": "CRYBB2",
+  "genereviews": null
+ },
+ "CYCS": {
+  "gene_id": "54205",
+  "name": "cytochrome c, somatic",
+  "location": "7p15.3",
+  "aliases": [
+   "CYC",
+   "HCS",
+   "THC4"
+  ],
+  "summary": "This gene encodes a small heme protein that functions as a central component of the electron transport chain in mitochondria. The encoded protein associates with the inner membrane of the mitochondrion where it accepts electrons from cytochrome b and transfers them to the cytochrome oxidase complex. This protein is also involved in initiation of apoptosis. Mutations in this gene are associated with autosomal dominant nonsyndromic thrombocytopenia. Numerous processed pseudogenes of this gene are found throughout the human genome.[provided by RefSeq, Jul 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/54205",
+  "symbol": "CYCS",
+  "genereviews": null
+ },
+ "DCLRE1C": {
+  "gene_id": "64421",
+  "name": "DNA cross-link repair 1C",
+  "location": "10p13",
+  "aliases": [
+   "A-SCID",
+   "DCLREC1C",
+   "RS-SCID",
+   "SCIDA",
+   "SNM1C"
+  ],
+  "summary": "This gene encodes a nuclear protein that is involved in V(D)J recombination and DNA repair. The encoded protein has single-strand-specific 5'-3' exonuclease activity; it also exhibits endonuclease activity on 5' and 3' overhangs and hairpins. The protein also functions in the regulation of the cell cycle in response to DNA damage. Mutations in this gene can cause Athabascan-type severe combined immunodeficiency (SCIDA) and Omenn syndrome. Alternative splicing results in multiple transcript variants. [provided by RefSeq, Jan 2014]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/64421",
+  "symbol": "DCLRE1C",
+  "genereviews": null
+ },
+ "DHFR": {
+  "gene_id": "1719",
+  "name": "dihydrofolate reductase",
+  "location": "5q14.1",
+  "aliases": [
+   "DHFR1",
+   "DYR"
+  ],
+  "summary": "Dihydrofolate reductase converts dihydrofolate into tetrahydrofolate, a methyl group shuttle required for the de novo synthesis of purines, thymidylic acid, and certain amino acids. While the functional dihydrofolate reductase gene has been mapped to chromosome 5, multiple intronless processed pseudogenes or dihydrofolate reductase-like genes have been identified on separate chromosomes. Dihydrofolate reductase deficiency has been linked to megaloblastic anemia. Several transcript variants encoding different isoforms have been found for this gene. [provided by RefSeq, Mar 2014]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/1719",
+  "symbol": "DHFR",
+  "genereviews": null
+ },
+ "DIS3L2": {
+  "gene_id": "129563",
+  "name": "DIS3 like 3'-5' exoribonuclease 2",
+  "location": "2q37.1",
+  "aliases": [
+   "FAM6A",
+   "PRLMNS",
+   "hDIS3L2"
+  ],
+  "summary": "The protein encoded by this gene is similar in sequence to 3'/5' exonucleolytic subunits of the RNA exosome. The exosome is a large multimeric ribonucleotide complex responsible for degrading various RNA substrates. Several transcript variants, some protein-coding and some not, have been found for this gene. [provided by RefSeq, Mar 2012]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/129563",
+  "symbol": "DIS3L2",
+  "genereviews": null
+ },
+ "DPY19L2": {
+  "gene_id": "283417",
+  "name": "dpy-19 like 2",
+  "location": "12q14.2",
+  "aliases": [
+   "SPATA34",
+   "SPGF9"
+  ],
+  "summary": "The protein encoded by this gene belongs to the dpy-19 family. It is highly expressed in testis, and is required for sperm head elongation and acrosome formation during spermatogenesis. Mutations in this gene are associated with an infertility disorder, spermatogenic failure type 9 (SPGF9). [provided by RefSeq, Dec 2011]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/283417",
+  "symbol": "DPY19L2",
+  "genereviews": null
+ },
+ "FANCD2": {
+  "gene_id": "2177",
+  "name": "FA complementation group D2",
+  "location": "3p25.3",
+  "aliases": [
+   "FA-D2",
+   "FA4",
+   "FACD",
+   "FAD",
+   "FAD2",
+   "FANCD"
+  ],
+  "summary": "The Fanconi anemia complementation group (FANC) currently includes FANCA, FANCB, FANCC, FANCD1 (also called BRCA2), FANCD2, FANCE, FANCF, FANCG, FANCI, FANCJ (also called BRIP1), FANCL, FANCM and FANCN (also called PALB2). The previously defined group FANCH is the same as FANCA. Fanconi anemia is a genetically heterogeneous recessive disorder characterized by cytogenetic instability, hypersensitivity to DNA crosslinking agents, increased chromosomal breakage, and defective DNA repair. The members of the Fanconi anemia complementation group do not share sequence similarity; they are related by their assembly into a common nuclear protein complex. This gene encodes the protein for complementation group D2. This protein is monoubiquinated in response to DNA damage, resulting in its localization to nuclear foci with other proteins (BRCA1 AND BRCA2) involved in homology-directed DNA repair. Alternative splicing results in multiple transcript variants. [provided by RefSeq, Feb 2016]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2177",
+  "symbol": "FANCD2",
+  "genereviews": null
+ },
+ "FLNC": {
+  "gene_id": "2318",
+  "name": "filamin C",
+  "location": "7q32.1",
+  "aliases": [
+   "ABP-280",
+   "ABP280A",
+   "ABPA",
+   "ABPL",
+   "ARVC15",
+   "CMD1PP",
+   "CMH26",
+   "FLN2",
+   "MFM5",
+   "MPD4",
+   "RCM5"
+  ],
+  "summary": "This gene encodes one of three related filamin genes, specifically gamma filamin. These filamin proteins crosslink actin filaments into orthogonal networks in cortical cytoplasm and participate in the anchoring of membrane proteins for the actin cytoskeleton. Three functional domains exist in filamin: an N-terminal filamentous actin-binding domain, a C-terminal self-association domain, and a membrane glycoprotein-binding domain. Mutations in this gene are a cause of cardiopathy. Two transcript variants encoding different isoforms have been found for this gene. [provided by RefSeq, May 2022]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2318",
+  "symbol": "FLNC",
+  "genereviews": null
+ },
+ "GBA1": {
+  "gene_id": "2629",
+  "name": "glucosylceramidase beta 1",
+  "location": "1q22",
+  "aliases": [
+   "GBA",
+   "GCB",
+   "GLUC"
+  ],
+  "summary": "This gene encodes a lysosomal membrane protein that cleaves the beta-glucosidic linkage of glycosylceramide, an intermediate in glycolipid metabolism. Mutations in this gene cause Gaucher disease, a lysosomal storage disease characterized by an accumulation of glucocerebrosides. A related pseudogene is approximately 12 kb downstream of this gene on chromosome 1. Alternative splicing results in multiple transcript variants. [provided by RefSeq, Jan 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2629",
+  "symbol": "GBA1",
+  "genereviews": null
+ },
+ "GCSH": {
+  "gene_id": "2653",
+  "name": "glycine cleavage system protein H",
+  "location": "16q23.2",
+  "aliases": [
+   "GCE",
+   "MMDS7",
+   "NKH"
+  ],
+  "summary": "Degradation of glycine is brought about by the glycine cleavage system, which is composed of four mitochondrial protein components: P protein (a pyridoxal phosphate-dependent glycine decarboxylase), H protein (a lipoic acid-containing protein), T protein (a tetrahydrofolate-requiring enzyme), and L protein (a lipoamide dehydrogenase). The protein encoded by this gene is the H protein, which transfers the methylamine group of glycine from the P protein to the T protein. Defects in this gene are a cause of nonketotic hyperglycinemia (NKH). Two transcript variants, one protein-coding and the other probably not protein-coding,have been found for this gene. Also, several transcribed and non-transcribed pseudogenes of this gene exist throughout the genome.[provided by RefSeq, Jan 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2653",
+  "symbol": "GCSH",
+  "genereviews": null
+ },
+ "GJA1": {
+  "gene_id": "2697",
+  "name": "gap junction protein alpha 1",
+  "location": "6q22.31",
+  "aliases": [
+   "AVSD3",
+   "CMDR",
+   "CX43",
+   "EKVP",
+   "EKVP3",
+   "GJAL",
+   "HLHS1",
+   "HSS",
+   "ODDD",
+   "PPKCA"
+  ],
+  "summary": "This gene is a member of the connexin gene family. The encoded protein is a component of gap junctions, which are composed of arrays of intercellular channels that provide a route for the diffusion of low molecular weight materials from cell to cell. The encoded protein is the major protein of gap junctions in the heart that are thought to have a crucial role in the synchronized contraction of the heart and in embryonic development. A related intronless pseudogene has been mapped to chromosome 5. Mutations in this gene have been associated with oculodentodigital dysplasia, autosomal recessive craniometaphyseal dysplasia and heart malformations. [provided by RefSeq, May 2014]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2697",
+  "symbol": "GJA1",
+  "genereviews": null
+ },
+ "GK": {
+  "gene_id": "2645",
+  "name": "glucokinase",
+  "location": "7p13",
+  "aliases": [
+   "FGQTL3",
+   "GK",
+   "GLK",
+   "HHF3",
+   "HK4",
+   "HKIV",
+   "HXKP",
+   "LGLK",
+   "MODY2",
+   "PNDM1"
+  ],
+  "summary": "This gene encodes a member of the hexokinase family of proteins. Hexokinases phosphorylate glucose to produce glucose-6-phosphate, the first step in most glucose metabolism pathways. In contrast to other forms of hexokinase, this enzyme is not inhibited by its product glucose-6-phosphate but remains active while glucose is abundant. The use of multiple promoters and alternative splicing of this gene result in distinct protein isoforms that exhibit tissue-specific expression in the pancreas and liver. In the pancreas, this enzyme plays a role in glucose-stimulated insulin secretion, while in the liver, this enzyme is important in glucose uptake and conversion to glycogen. Mutations in this gene that alter enzyme activity have been associated with multiple types of diabetes and hyperinsulinemic hypoglycemia. [provided by RefSeq, Aug 2017]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2645",
+  "symbol": "GK",
+  "genereviews": null
+ },
+ "GLDC": {
+  "gene_id": "2731",
+  "name": "glycine decarboxylase",
+  "location": "9p24.1",
+  "aliases": [
+   "GCE",
+   "GCE1",
+   "GCSP",
+   "HYGN1"
+  ],
+  "summary": "Degradation of glycine is brought about by the glycine cleavage system, which is composed of four mitochondrial protein components: P protein (a pyridoxal phosphate-dependent glycine decarboxylase), H protein (a lipoic acid-containing protein), T protein (a tetrahydrofolate-requiring enzyme), and L protein (a lipoamide dehydrogenase). The protein encoded by this gene is the P protein, which binds to glycine and enables the methylamine group from glycine to be transferred to the T protein. Defects in this gene are a cause of nonketotic hyperglycinemia (NKH).[provided by RefSeq, Jan 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2731",
+  "symbol": "GLDC",
+  "genereviews": null
+ },
+ "GLUD1": {
+  "gene_id": "2746",
+  "name": "glutamate dehydrogenase 1",
+  "location": "10q23.2",
+  "aliases": [
+   "GDH",
+   "GDH1",
+   "GLUD",
+   "hGDH1"
+  ],
+  "summary": "This gene encodes glutamate dehydrogenase, which is a mitochondrial matrix enzyme that catalyzes the oxidative deamination of glutamate to alpha-ketoglutarate and ammonia. This enzyme has an important role in regulating amino acid-induced insulin secretion. It is allosterically activated by ADP and inhibited by GTP and ATP. Activating mutations in this gene are a common cause of congenital hyperinsulinism. Alternative splicing of this gene results in multiple transcript variants. The related glutamate dehydrogenase 2 gene on the human X-chromosome originated from this gene via retrotransposition and encodes a soluble form of glutamate dehydrogenase. Related pseudogenes have been identified on chromosomes 10, 18 and X. [provided by RefSeq, Jan 2016]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2746",
+  "symbol": "GLUD1",
+  "genereviews": null
+ },
+ "GNAQ": {
+  "gene_id": "2776",
+  "name": "G protein subunit alpha q",
+  "location": "9q21.2",
+  "aliases": [
+   "CMAL",
+   "G-ALPHA-q",
+   "GAQ",
+   "SWS"
+  ],
+  "summary": "This locus encodes a guanine nucleotide-binding protein. The encoded protein, an alpha subunit in the Gq class, couples a seven-transmembrane domain receptor to activation of phospolipase C-beta. Mutations at this locus have been associated with problems in platelet activation and aggregation. A related pseudogene exists on chromosome 2.[provided by RefSeq, Nov 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/2776",
+  "symbol": "GNAQ",
+  "genereviews": null
+ },
+ "HBA1/HBA2": {
+  "gene_id": "3039",
+  "name": "hemoglobin subunit alpha 1",
+  "location": "16p13.3",
+  "aliases": [
+   "ECYT7",
+   "HBA-T3",
+   "HBH",
+   "METHBA"
+  ],
+  "summary": "The human alpha globin gene cluster located on chromosome 16 spans about 30 kb and includes seven loci: 5'- zeta - pseudozeta - mu - pseudoalpha-1 - alpha-2 - alpha-1 - theta - 3'. The alpha-2 (HBA2) and alpha-1 (HBA1) coding sequences are identical. These genes differ slightly over the 5' untranslated regions and the introns, but they differ significantly over the 3' untranslated regions. Two alpha chains plus two beta chains constitute HbA, which in normal adult life comprises about 97% of the total hemoglobin; alpha chains combine with delta chains to constitute HbA-2, which with HbF (fetal hemoglobin) makes up the remaining 3% of adult hemoglobin. Alpha thalassemias result from deletions of each of the alpha genes as well as deletions of both HBA2 and HBA1; some nondeletion alpha thalassemias have also been reported. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3039",
+  "symbol": "HBA1",
+  "genereviews": null
+ },
+ "HBB": {
+  "gene_id": "3043",
+  "name": "hemoglobin subunit beta",
+  "location": "11p15.4",
+  "aliases": [
+   "CD113t-C",
+   "ECYT6",
+   "beta-globin"
+  ],
+  "summary": "The alpha (HBA) and beta (HBB) loci determine the structure of the 2 types of polypeptide chains in adult hemoglobin, Hb A. The normal adult hemoglobin tetramer consists of two alpha chains and two beta chains. Mutant beta globin causes sickle cell anemia. Absence of beta chain causes beta-zero-thalassemia. Reduced amounts of detectable beta globin causes beta-plus-thalassemia. The order of the genes in the beta-globin cluster is 5'-epsilon -- gamma-G -- gamma-A -- delta -- beta--3'. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3043",
+  "symbol": "HBB",
+  "genereviews": null
+ },
+ "HCN4": {
+  "gene_id": "10021",
+  "name": "hyperpolarization activated cyclic nucleotide gated potassium channel 4",
+  "location": "15q24.1",
+  "aliases": [
+   "BRGDA8",
+   "EIG18",
+   "SSS2"
+  ],
+  "summary": "This gene encodes a member of the hyperpolarization-activated cyclic nucleotide-gated potassium channels. The encoded protein shows slow kinetics of activation and inactivation, and is necessary for the cardiac pacemaking process. This channel may also mediate responses to sour stimuli. Mutations in this gene have been linked to sick sinus syndrome 2, also known as atrial fibrillation with bradyarrhythmia or familial sinus bradycardia. Two pseudogenes have been identified on chromosome 15. [provided by RefSeq, Oct 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/10021",
+  "symbol": "HCN4",
+  "genereviews": null
+ },
+ "HPS1": {
+  "gene_id": "3257",
+  "name": "HPS1 biogenesis of lysosomal organelles complex 3 subunit 1",
+  "location": "10q24.2",
+  "aliases": [
+   "BLOC3S1",
+   "HPS"
+  ],
+  "summary": "This gene encodes a protein that may play a role in organelle biogenesis associated with melanosomes, platelet dense granules, and lysosomes. The encoded protein is a component of three different protein complexes termed biogenesis of lysosome-related organelles complex (BLOC)-3, BLOC4, and BLOC5. Mutations in this gene are associated with Hermansky-Pudlak syndrome type 1. Alternative splicing results in multiple transcript variants. A pseudogene related to this gene is located on chromosome 22. [provided by RefSeq, Aug 2015]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3257",
+  "symbol": "HPS1",
+  "genereviews": null
+ },
+ "HSPD1": {
+  "gene_id": "3329",
+  "name": "heat shock protein family D (Hsp60) member 1",
+  "location": "2q33.1",
+  "aliases": [
+   "CPN60",
+   "GROEL",
+   "HLD4",
+   "HSP-60",
+   "HSP60",
+   "HSP65",
+   "HuCHA60",
+   "SPG13"
+  ],
+  "summary": "This gene encodes a member of the chaperonin family. The encoded mitochondrial protein may function as a signaling molecule in the innate immune system. This protein is essential for the folding and assembly of newly imported proteins in the mitochondria. This gene is adjacent to a related family member and the region between the 2 genes functions as a bidirectional promoter. Several pseudogenes have been associated with this gene. Two transcript variants encoding the same protein have been identified for this gene. Mutations associated with this gene cause autosomal recessive spastic paraplegia 13. [provided by RefSeq, Jun 2010]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3329",
+  "symbol": "HSPD1",
+  "genereviews": null
+ },
+ "HYDIN": {
+  "gene_id": "54768",
+  "name": "HYDIN axonemal central pair apparatus protein",
+  "location": "16q22.2",
+  "aliases": [
+   "CILD5",
+   "HYDIN1",
+   "PPP1R31"
+  ],
+  "summary": "This gene encodes a protein that may be involved in cilia motility. Mutations in this gene cause of autosomal recessive primary ciliary dyskinesia-5, a disorder characterized by the accumulation of cerebrospinal fluid within the ventricles of the brain. A duplicate copy of this gene has been found in humans on chromosome 1. [provided by RefSeq, Jan 2013]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/54768",
+  "symbol": "HYDIN",
+  "genereviews": null
+ },
+ "IDS": {
+  "gene_id": "3423",
+  "name": "iduronate 2-sulfatase",
+  "location": "Xq28",
+  "aliases": [
+   "ID2S",
+   "MPS2",
+   "SIDS"
+  ],
+  "summary": "This gene encodes a member of the sulfatase family of proteins. The encoded preproprotein is proteolytically processed to generate two polypeptide chains. This enzyme is involved in the lysosomal degradation of heparan sulfate and dermatan sulfate. Mutations in this gene are associated with the X-linked lysosomal storage disease mucopolysaccharidosis type II, also known as Hunter syndrome. Alternative splicing results in multiple transcript variants, at least one of which encodes a preproprotein that is proteolytically processed. [provided by RefSeq, Jan 2016]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3423",
+  "symbol": "IDS",
+  "genereviews": null
+ },
+ "IFT122": {
+  "gene_id": "55764",
+  "name": "intraflagellar transport 122",
+  "location": "3q21.3-q22.1",
+  "aliases": [
+   "CED",
+   "CED1",
+   "CFAP80",
+   "FAP80",
+   "SPG",
+   "WDR10",
+   "WDR10p",
+   "WDR140"
+  ],
+  "summary": "This gene encodes a member of the WD repeat protein family. WD repeats are minimally conserved regions of approximately 40 amino acids typically bracketed by gly-his and trp-asp (GH-WD), which may facilitate formation of heterotrimeric or multiprotein complexes. Members of this family are involved in a variety of cellular processes, including cell cycle progression, signal transduction, apoptosis, and gene regulation. This cytoplasmic protein contains seven WD repeats and an AF-2 domain which function by recruiting coregulatory molecules and in transcriptional activation. Mutations in this gene cause cranioectodermal dysplasia-1. A related pseudogene is located on chromosome 3. Alternative splicing results in multiple transcript variants encoding different isoforms. [provided by RefSeq, Jul 2013]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/55764",
+  "symbol": "IFT122",
+  "genereviews": null
+ },
+ "KRT16": {
+  "gene_id": "3868",
+  "name": "keratin 16",
+  "location": "17q21.2",
+  "aliases": [
+   "CK16",
+   "FNEPPK",
+   "K16",
+   "K1CP",
+   "KRT16A",
+   "NEPPK",
+   "PC1"
+  ],
+  "summary": "The protein encoded by this gene is a member of the keratin gene family. The keratins are intermediate filament proteins responsible for the structural integrity of epithelial cells and are subdivided into cytokeratins and hair keratins. Most of the type I cytokeratins consist of acidic proteins which are arranged in pairs of heterotypic keratin chains and are clustered in a region of chromosome 17q12-q21. This keratin has been coexpressed with keratin 14 in a number of epithelial tissues, including esophagus, tongue, and hair follicles. Mutations in this gene are associated with type 1 pachyonychia congenita, non-epidermolytic palmoplantar keratoderma and unilateral palmoplantar verrucous nevus. [provided by RefSeq, Jul 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3868",
+  "symbol": "KRT16",
+  "genereviews": null
+ },
+ "KRT6A": {
+  "gene_id": "3853",
+  "name": "keratin 6A",
+  "location": "12q13.13",
+  "aliases": [
+   "CK-6C",
+   "CK-6E",
+   "CK6A",
+   "CK6C",
+   "CK6D",
+   "K6A",
+   "K6C",
+   "K6D",
+   "KRT6C",
+   "KRT6D",
+   "PC3"
+  ],
+  "summary": "The protein encoded by this gene is a member of the keratin gene family. The type II cytokeratins consist of basic or neutral proteins which are arranged in pairs of heterotypic keratin chains coexpressed during differentiation of simple and stratified epithelial tissues. As many as six of this type II cytokeratin (KRT6) have been identified; the multiplicity of the genes is attributed to successive gene duplication events. The genes are expressed with family members KRT16 and/or KRT17 in the filiform papillae of the tongue, the stratified epithelial lining of oral mucosa and esophagus, the outer root sheath of hair follicles, and the glandular epithelia. This KRT6 gene in particular encodes the most abundant isoform. Mutations in these genes have been associated with pachyonychia congenita. In addition, peptides from the C-terminal region of the protein have antimicrobial activity against bacterial pathogens. The type II cytokeratins are clustered in a region of chromosome 12q12-q13. [provided by RefSeq, Oct 2014]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3853",
+  "symbol": "KRT6A",
+  "genereviews": null
+ },
+ "KRT86": {
+  "gene_id": "3892",
+  "name": "keratin 86",
+  "location": "12q13.13",
+  "aliases": [
+   "HB6",
+   "Hb1",
+   "K86",
+   "KRTHB1",
+   "KRTHB6",
+   "MNX",
+   "NMLIX1"
+  ],
+  "summary": "This gene encodes a type II keratin protein, which heterodimerizes with type I keratins to form hair and nails. This gene is present in a cluster of related genes and pseudogenes on chromosome 12. Mutations in this gene have been observed in patients with the hair disease monilethrix. [provided by RefSeq, Feb 2016]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/3892",
+  "symbol": "KRT86",
+  "genereviews": null
+ },
+ "PKD1": {
+  "gene_id": "5310",
+  "name": "polycystin 1, transient receptor potential channel interacting",
+  "location": "16p13.3",
+  "aliases": [
+   "PBP",
+   "PC1",
+   "Pc-1",
+   "TRPP1",
+   "eliosin"
+  ],
+  "summary": "This gene encodes a member of the polycystin protein family. The encoded glycoprotein contains a large N-terminal extracellular region, multiple transmembrane domains and a cytoplasmic C-tail. It is an integral membrane protein that functions as a regulator of calcium permeable cation channels and intracellular calcium homoeostasis. It is also involved in cell-cell/matrix interactions and may modulate G-protein-coupled signal-transduction pathways. It plays a role in renal tubular development, and mutations in this gene cause autosomal dominant polycystic kidney disease type 1 (ADPKD1). ADPKD1 is characterized by the growth of fluid-filled cysts that replace normal renal tissue and result in end-stage renal failure. Splice variants encoding different isoforms have been noted for this gene. Also, six pseudogenes, closely linked in a known duplicated region on chromosome 16p, have been described. [provided by RefSeq, Oct 2008]",
+  "gene_url": "https://www.ncbi.nlm.nih.gov/gene/5310",
+  "symbol": "PKD1",
+  "genereviews": null
+ }
+}

@@ -1,0 +1,15 @@
+# /etc/systemd/system/hphd.service (example)
+[Unit]
+Description=hPHD web application (gunicorn)
+After=network.target
+
+[Service]
+User=hphd
+Group=hphd
+WorkingDirectory=/opt/hphd/dist
+EnvironmentFile=/etc/hphd.env
+ExecStart=/opt/hphd/.venv-linux/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 --timeout 300 app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

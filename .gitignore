@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-linux/
+venv/
+
+# Secrets and local settings: never commit
+.env
+*.env
+!deploy/hphd.env.example
+
+# Generated data (rebuilt by scripts/, too large for git)
+data/release/
+data/blastdb/
+data/genome_checks/
+data/benchmark_b/
+data/fasta_index.jsonl
+data/gencode_v50_pseudogenes.fa
+data/parent_genes.jsonl
+data/chat_corpus.sqlite3*
+data/genome_fasta_path.txt
+data/primer_database.before-*.json
+templates/gencode_v50_pseudogenes/
+templates/parent_genes/
+templates/blast_csv/
+templates/gget_2/
+
+# User submissions and messages from the website: personal data
+data/submissions.jsonl
+data/contact_messages.jsonl
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

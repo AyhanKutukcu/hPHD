@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Cite &amp; releases · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div><p class="eyebrow"><span></span> Release {{ release.version }}</p><h1>Cite hPHD.</h1></div>
+    <p>If hPHD helped your work, please cite the database and the release you used, together with the original studies behind any primer you adopt.</p>
+  </div>
+</section>
+
+<section class="section shell protocol-body">
+  <div class="form-section-heading"><span>01</span><div><h2>How to cite</h2><p>Database and release</p></div></div>
+  {% if article %}
+    <p><strong>Article:</strong> {{ article.text }}{% if article.doi %} <a href="https://doi.org/{{ article.doi }}" target="_blank" rel="noopener">doi:{{ article.doi }}</a>{% endif %}</p>
+  {% endif %}
+  <p><strong>Database release:</strong></p>
+  <div class="citation-box">
+    <p data-citation-text>{{ citation.text }}</p>
+    <button class="copy-button" type="button" data-copy="{{ citation.text }}">Copy</button>
+  </div>
+  <details class="source-notes citation-bibtex">
+    <summary>BibTeX</summary>
+    <div><pre><code>{{ citation.bibtex }}</code></pre>
+    <button class="copy-button" type="button" data-copy="{{ citation.bibtex }}">Copy</button></div>
+  </details>
+  <ul class="downloads-list">
+    <li><strong>Primer pairs:</strong> also cite the source publication given for each pair (PMID/DOI on the primer pages and in the download files).</li>
+    <li><strong>Pseudogene loci and sequences:</strong> derived from GENCODE Release {{ release.gencode_release }} on {{ release.genome_build }} — please also cite <a href="https://www.gencodegenes.org/" target="_blank" rel="noopener">GENCODE</a>.</li>
+    <li><strong>Licence:</strong> data files are released under <a href="{{ release.licence.url }}" target="_blank" rel="noopener">{{ release.licence.title }}</a>. Bulk files are on the <a href="{{ url_for('downloads_page') }}">Downloads</a> page.</li>
+  </ul>
+
+  <div class="form-section-heading" id="releases"><span>02</span><div><h2>Release history</h2><p>Newest first</p></div></div>
+  {% for entry in changelog %}
+    <div class="release-entry">
+      <p><strong>Release {{ entry.version }}</strong> · {{ entry.date }}</p>
+      <ul class="downloads-list">{% for change in entry.changes %}<li>{{ change }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+
+  <div class="form-section-heading" id="maintenance"><span>03</span><div><h2>Availability and maintenance</h2><p>Long-term access</p></div></div>
+  <p>{{ maintenance }}</p>
+  <p>Questions, corrections and new primer evidence are welcome through the <a href="/help#contact">contact form</a> or the <a href="/submission">submission page</a>.</p>
+</section>
+{% endblock %}

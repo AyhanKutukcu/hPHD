@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ gene }} Primers · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> Primer evidence</p><h1>{{ gene }} PCR primer evidence.</h1><p>Curated gene-specific primer pairs compiled from the peer-reviewed literature for pseudogene-aware analysis.</p></div>
+    <div class="result-metric"><span>Primer pairs</span><strong>{{ primers|length }}</strong><small>{% if record.automated_record %}Literature · automated curation{% else %}Peer-reviewed literature{% endif %}</small></div>
+  </div>
+</section>
+
+<section class="section shell result-layout primer-result-layout">
+  <aside class="result-sidebar">
+    <p class="section-kicker">Gene context</p>
+    <h2>{{ gene }}</h2>
+    {% if context and context.name %}<p class="gene-fullname">{{ context.name }}{% if context.location %} · {{ context.location }}{% endif %}</p>{% endif %}
+    <p>{{ record.context }}</p>
+    {% if context and context.summary %}
+      <div class="gene-summary">
+        <p class="gene-summary-label">Reference summary</p>
+        <p>{{ context.summary }}</p>
+        <p class="gene-summary-source">
+          Source: <a class="text-link dark-link" href="{{ context.gene_url }}" target="_blank" rel="noopener">NCBI Gene {{ context.gene_id }} ↗</a>
+          {% if context.genereviews %} · <a class="text-link dark-link" href="{{ context.genereviews.url }}" target="_blank" rel="noopener">GeneReviews: {{ context.genereviews.title }} ↗</a>{% endif %}
+        </p>
+        {% if context.aliases %}<p class="gene-aliases"><strong>Also known as:</strong> {{ context.aliases|join(', ') }}</p>{% endif %}
+      </div>
+    {% endif %}
+    {% if record.omim_links %}
+      <div class="omim-link-list" aria-label="OMIM records">
+        {% for omim in record.omim_links %}<a class="text-link dark-link" href="{{ omim.url }}" target="_blank" rel="noopener">View {{ omim.label }} ↗</a>{% endfor %}
+      </div>
+    {% else %}
+      <p class="source-meta">No OMIM link was included in the supplied source document.</p>
+    {% endif %}
+    {% if record.notes %}
+      <details class="source-notes"><summary>Additional source notes <span>{{ record.notes|length }}</span></summary><div>{% for note in record.notes %}<p>{{ note }}</p>{% endfor %}</div></details>
+    {% endif %}
+    <div class="notice"><strong>Evidence</strong><p>Every primer pair lists its PCR conditions with a direct link to the publication it comes from.</p>{% if primers|selectattr('curation', 'equalto', 'automated')|list %}<p>Pairs marked <em>Automated curation</em> were extracted from open-access full text by the hPHD literature agent and passed a genome-wide virtual PCR (single product, no co-amplified homologue). A curator has not yet checked them against the source article; please verify before use.</p>{% endif %}</div>
+    {% if parents %}
+      <div class="parent-gene-actions">
+        <p class="section-kicker">Design a new assay</p>
+        {% for parent in parents %}
+          <p><strong>{{ parent.gene_name }}</strong> ({{ parent.gene_id }}, {{ parent.chromosome }}:{{ "{:,}".format(parent.start_1based) }}–{{ "{:,}".format(parent.end_1based) }}) is in the local database together with its pseudogenes{% if parents|length > 1 %} and paralogous gene{% endif %}.</p>
+          <a class="button button-primary" href="{{ url_for('blast_results', gene=parent.gene_id) }}">Where {{ parent.gene_name }} differs from its homologues →</a>
+          <a class="button button-secondary" href="{{ url_for('primer_design', gene=parent.gene_id) }}">Design a {{ parent.gene_name }}-specific assay →</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </aside>
+  <div class="result-main">
+    <div class="table-toolbar"><div><p class="section-kicker">Curated dataset</p><h2>Primer pairs</h2></div><label class="filter-field"><span class="sr-only">Filter primers</span><input type="search" placeholder="Filter primer name or sequence" data-table-filter></label></div>
+    <div class="table-wrap">
+      <table class="data-table primer-table" data-sort-table>
+        <colgroup>
+          <col class="primer-col-name">
+          <col class="primer-col-sequence">
+          <col class="primer-col-sequence">
+          <col class="primer-col-conditions">
+        </colgroup>
+        <thead><tr><th><button type="button" data-sort="0">Primer name <span>↕</span></button></th><th>Forward sequence (5′→3′)</th><th>Reverse sequence (5′→3′)</th><th>PCR conditions</th></tr></thead>
+        <tbody data-table-body>
+          {% for primer in primers %}
+            <tr data-table-row data-search-text="{{ primer.name }} {{ primer.forward }} {{ primer.reverse }} {{ primer.conditions }} {% for reference in primer.references %}{{ reference.label }} {% endfor %}">
+              <td><strong>{{ primer.name }}</strong>{% if primer.curation == 'automated' %}<span class="curation-badge" title="Automated curation: found by the hPHD literature agent in an open-access article; sequences copied verbatim, mapped to this gene in GRCh38 and single-product in a genome-wide virtual PCR. Not yet checked by a curator.">Automated</span><small class="curation-meta">{% if primer.assay %}{{ primer.assay }} · {% endif %}{% if primer.product_bp %}{{ '{:,}'.format(primer.product_bp|int) }} bp · {% endif %}genome-checked</small>{% endif %}</td>
+              <td><code>{{ primer.forward }}</code><button class="copy-button" type="button" data-copy="{{ primer.forward }}">Copy</button></td>
+              <td><code>{{ primer.reverse }}</code><button class="copy-button" type="button" data-copy="{{ primer.reverse }}">Copy</button></td>
+              <td class="pcr-condition-cell">
+                {% if primer.references %}
+                  <div class="published-condition">
+                    <span>{{ primer.conditions }}</span>
+                    <div class="condition-reference-list">
+                      {% for reference in primer.references %}
+                        <a class="condition-reference" href="{{ reference.url }}" target="_blank" rel="noopener"><span>{{ reference.kind }}</span><strong>{{ reference.label }}</strong><b aria-hidden="true">↗</b></a>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% else %}
+                  <div class="published-condition"><span>{{ primer.conditions }}</span></div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="empty-filter" data-table-empty hidden>No primer pairs match that filter.</p>
+  </div>
+</section>
+{% endblock %}

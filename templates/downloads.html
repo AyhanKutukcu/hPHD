@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Downloads · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div><p class="eyebrow"><span></span> Release {{ manifest.release.version }}</p><h1>Download the data.</h1></div>
+    <p>Every dataset shown on this site is available in bulk, free of charge and without registration. Files are versioned, checksummed and released under {{ manifest.release.licence.name }}.</p>
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="table-toolbar"><div><p class="section-kicker">Release {{ manifest.release.version }} · {{ manifest.release.release_date }}</p><h2>Bulk files</h2></div></div>
+  <div class="table-wrap">
+    <table class="data-table downloads-table">
+      <thead><tr><th>Dataset</th><th>Format</th><th>Contents</th><th>Size</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        {% for item in files %}
+          <tr>
+            <td><strong><a href="{{ url_for('download_release_file', filename=item.file) }}">{{ item.title }}</a></strong><code>{{ item.file }}</code></td>
+            <td>{{ item.format }}</td>
+            <td>{{ item.summary }}</td>
+            <td>{{ item.size }}</td>
+            <td><code title="{{ item.sha256 }}">{{ item.sha256[:16] }}…</code></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="downloads-meta">
+    <a href="{{ url_for('download_release_file', filename='SHA256SUMS.txt') }}">SHA256SUMS.txt</a> ·
+    <a href="{{ url_for('download_release_file', filename='manifest.json') }}">manifest.json</a> ·
+    Verify with <code>sha256sum -c SHA256SUMS.txt</code>
+  </p>
+
+  <div class="form-section-heading"><span>01</span><div><h2>Licence</h2><p>{{ manifest.release.licence.title }}</p></div></div>
+  <p>The hPHD data files are released under the <a href="{{ manifest.release.licence.url }}" target="_blank" rel="noopener">{{ manifest.release.licence.title }}</a> licence. You may share and adapt them for any purpose, provided you <a href="{{ url_for('cite_page') }}">cite hPHD</a>.</p>
+  <p>Primer sequences were compiled from the publications listed in each record. Please also cite the original study when you use a primer. Pseudogene annotation and sequences are derived from GENCODE Release {{ manifest.release.gencode_release }} on {{ manifest.release.genome_build }}; please also cite GENCODE.</p>
+
+  <div class="form-section-heading"><span>02</span><div><h2>Sources and versions</h2><p>What each file is built from</p></div></div>
+  <ul class="downloads-list">
+    <li><strong>Pseudogene loci and sequences:</strong> GENCODE Human Release {{ manifest.release.gencode_release }}, comprehensive annotation, pseudogene biotypes only; sequence sliced from {{ manifest.release.genome_build }} at gene level, minus-strand loci reverse-complemented. Coordinates are 1-based and inclusive.</li>
+    <li><strong>Primer pairs:</strong> taken from peer-reviewed publications (PMID/DOI given per pair). The <code>curation</code> column marks pairs checked by the hPHD team (<code>manual</code>) and pairs found by the hPHD literature agent and passed by a genome-wide virtual PCR but not yet checked by a curator (<code>automated</code>).</li>
+    <li><strong>Column definitions:</strong> see <a href="{{ url_for('download_release_file', filename='README.txt') }}">README.txt</a>.</li>
+  </ul>
+
+  <div class="security-note">
+    <span aria-hidden="true">i</span>
+    <p><strong>Research use only</strong>Primer specificity on this site is assessed in silico. Validate every assay experimentally before diagnostic or clinical use.</p>
+  </div>
+</section>
+{% endblock %}

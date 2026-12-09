@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.gene_name if record else gene }} Primer Designer · Human Pseudogenes and Homology Database{% endblock %}
+
+{% macro primer_card(label, primer, reused=false) %}
+<div class="primer-card{% if reused %} primer-card-reused{% endif %}">
+  <div class="primer-card-head">
+    <span class="primer-card-label">{{ label }} (5′→3′)</span>
+    {% if reused %}<span class="reuse-badge">Reused from round 1 — no new oligo</span>
+    {% else %}<span class="specificity-badge specificity-{{ primer.tail_specificity|specificity_label }}">{{ primer.tail_specificity|specificity_label|capitalize }} 3′ specificity</span>{% endif %}
+  </div>
+  <div class="primer-sequence-row"><code>{{ primer.sequence }}</code><button class="copy-button" type="button" data-copy="{{ primer.sequence }}">Copy</button></div>
+  <dl class="primer-card-facts">
+    <div><dt>Position</dt><dd>{% if primer.in_locus %}{{ "{:,}".format(primer.locus_start) }}–{{ "{:,}".format(primer.locus_end) }}{% else %}flanking{% endif %}</dd></div>
+    <div><dt>Length</dt><dd>{{ primer.length }} nt</dd></div>
+    <div><dt>Tm (est.)</dt><dd>{{ '%.1f'|format(primer.tm) }} °C</dd></div>
+    <div><dt>GC content</dt><dd>{{ '%.1f'|format(primer.gc) }}%</dd></div>
+    <div><dt>3′-end specificity</dt><dd>{{ '%.0f'|format(primer.tail_specificity * 100) }}%</dd></div>
+    <div><dt>Overall</dt><dd>{{ '%.0f'|format(primer.mean_specificity * 100) }}%</dd></div>
+  </dl>
+  {% if primer.genomic %}<p class="primer-genomic">GRCh38 {{ primer.genomic }}</p>{% endif %}
+  {% if not primer.in_locus %}<p class="primer-genomic">Sits in flanking genomic sequence; its genome-wide specificity is checked in step 4.</p>{% endif %}
+  {% if primer.has_hairpin_risk %}<p class="primer-flag">⚠ Possible terminal self-complementarity — screen for hairpin/dimer formation.</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<section class="result-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> Automated nested primer design</p><h1>{{ record.gene_name if record else gene }} gene-specific assay.</h1><p>The designer reads the BLASTN homology table, finds where this {{ "{:,}".format(sequence_length) }}-nt locus differs from its paralogs, then builds a long-range outer pair (up to {{ "{:,}".format(long_range_max) }} bp) and a {{ inner_min }}–{{ inner_max }} bp inner pair around that region.</p></div>
+    <div class="result-actions">
+      <a class="button button-light" href="{{ url_for('blast_results', gene=gene, query=source_query, match=source_match) }}">← Back to BLASTN summary</a>
+    </div>
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="table-toolbar"><div><p class="section-kicker">The only thing you need to set</p><h2>Primer properties</h2></div></div>
+  <p class="blast-summary-hint">The assay layout is not a choice — round 1 is always long-range, round 2 is always {{ inner_min }}–{{ inner_max }} bp, and the target region is found automatically from the homology table. Set the oligo constraints and run it.</p>
+
+  <form class="primer-form" method="get" action="{{ url_for('primer_design', gene=gene) }}">
+    <input type="hidden" name="query" value="{{ source_query }}">
+    <input type="hidden" name="match" value="{{ source_match }}">
+    <input type="hidden" name="submitted" value="1">
+    <div class="field-grid primer-form-grid">
+      <label class="field"><span>Primer length min (nt)</span><input type="number" name="min_length" min="15" max="35" value="{{ params.min_length }}"></label>
+      <label class="field"><span>Primer length max (nt)</span><input type="number" name="max_length" min="15" max="40" value="{{ params.max_length }}"></label>
+      <label class="field"><span>Tm min (°C)</span><input type="number" step="0.5" name="tm_min" min="45" max="80" value="{{ params.tm_min }}"></label>
+      <label class="field"><span>Tm max (°C)</span><input type="number" step="0.5" name="tm_max" min="45" max="85" value="{{ params.tm_max }}"></label>
+      <label class="field"><span>GC% min</span><input type="number" step="1" name="gc_min" min="20" max="80" value="{{ params.gc_min }}"></label>
+      <label class="field"><span>GC% max</span><input type="number" step="1" name="gc_max" min="20" max="90" value="{{ params.gc_max }}"></label>
+      <label class="field"><span>Target position (optional, nt 1–{{ "{:,}".format(sequence_length) }})</span><input type="number" name="target" min="1" max="{{ sequence_length }}" value="{{ request.args.get('target', '') }}" placeholder="automatic"></label>
+    </div>
+    <p class="blast-summary-hint">Leave the target empty to let the designer pick the most discriminating window, or give a position (in gene orientation, e.g. the exon you need to sequence) to build the assay around it.</p>
+    {% if anchor %}
+      <div class="notice"><strong>Target seeded from your search</strong><p>The sequence you searched for sits at position {{ "{:,}".format(anchor) }} of this locus, so the assay is centred there when a specific region is available around it.</p></div>
+    {% endif %}
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Design the assay <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+
+  {% if submitted %}
+    {% if search_error %}
+      <div class="empty-state" style="margin-top:40px;"><span>!</span><div><h2>BLASTN could not be completed</h2><p>{{ search_error }} The homology table is required to locate gene-specific positions, so no primers were designed.</p></div></div>
+    {% elif design.error %}
+      <div class="empty-state" style="margin-top:40px;"><span>!</span><div><h2>No assay could be designed</h2><p>{{ design.error }}</p></div></div>
+    {% else %}
+
+      <div class="table-toolbar" style="margin-top:46px;"><div><p class="section-kicker">Step 1 · found automatically</p><h2>Target region</h2></div><div class="result-metric result-metric-inline"><span>New oligos to order</span><strong>{{ design.new_primer_count }}</strong><small>{{ 'hemi-nested' if design.reused_primer else 'full nested pair' }}</small></div></div>
+
+      <div class="assay-map">
+        <div class="assay-track">
+          {% for segment in design.segments %}
+            <div class="assay-segment specificity-{{ segment.score|specificity_label }}"
+                 style="left:{{ (segment.start / design.locus_length * 100)|round(3) }}%; width:{{ (segment.length / design.locus_length * 100)|round(3) }}%;"
+                 title="Specific region {{ segment.start }}–{{ segment.end }}"></div>
+          {% endfor %}
+          <div class="assay-target" style="left:{{ (design.target.locus_start / design.locus_length * 100)|round(3) }}%; width:{{ (design.target.size / design.locus_length * 100)|round(3) }}%;"></div>
+        </div>
+        <div class="specificity-scale"><span>1</span><span>locus ({{ "{:,}".format(design.locus_length) }} nt)</span><span>{{ "{:,}".format(design.locus_length) }}</span></div>
+        <div class="specificity-legend">
+          <span><i class="legend-swatch specificity-high"></i>Gene-specific stretches</span>
+          <span><i class="legend-swatch legend-target"></i>Chosen inner amplicon window</span>
+        </div>
+      </div>
+
+      <div class="target-facts">
+        <div><span>Inner amplicon window</span><strong>{{ "{:,}".format(design.target.locus_start) }}–{{ "{:,}".format(design.target.locus_end) }}</strong><small>{{ design.target.size }} bp of {{ "{:,}".format(design.locus_length) }} nt locus</small></div>
+        {% if design.closest %}<div><span>Closest competitor</span><strong>{{ design.closest.gene_name }}{% if design.closest.intra %} (internal duplicate){% endif %}</strong><small>{{ '%.1f'|format(design.closest.identity) }}% identity over {{ '%.1f'|format(design.closest.coverage) }}% of the locus · {{ design.paralog_count }} competing loc{{ 'us' if design.paralog_count == 1 else 'i' }} compared</small></div>{% else %}<div><span>Closest competitor</span><strong>none</strong><small>no homologous locus passed the BLASTN threshold</small></div>{% endif %}
+        <div><span>Specific stretches</span><strong>{{ design.segments|length }}</strong><small>regions dense in discriminating bases</small></div>
+      </div>
+      {% if design.weak_discrimination %}
+      <div class="notice notice-caution"><strong>No locus-specific window exists</strong><p>{% if design.closest %}{{ design.closest.gene_name }} is {{ '%.1f'|format(design.closest.identity) }}% identical over {{ '%.1f'|format(design.closest.coverage) }}% of this locus, so{% else %}The closest competitor is so similar that{% endif %} even the best {{ inner_min }}–{{ inner_max }} bp window offers only isolated single-base differences under the primers. The pair below is the best available, but expect it to amplify that competitor too (step 4 shows whether it does). Distinguishing these copies needs an assay built on the differing bases themselves — for example allele-specific PCR, restriction digest of a differing site, MLPA or digital PCR — rather than locus-specific primers.</p></div>
+      {% else %}
+      <p class="target-summary">This window is the most paralog-discriminating stretch that fits the fixed {{ inner_min }}–{{ inner_max }} bp product, scored against the closest competitor at every base, so the inner primers land where the locus genuinely differs from its homologues.</p>
+      {% endif %}
+
+      {% if design.canvas.note %}
+        <div class="notice notice-caution"><strong>Long-range span limited</strong><p>{{ design.canvas.note }}</p></div>
+      {% elif design.canvas.source == 'genome' %}
+        <div class="notice"><strong>Flanking genomic sequence used</strong><p>GRCh38 sequence flanking the locus on {{ design.canvas.chromosome }} (up to {{ "{:,}".format(design.canvas.flank) }} bp on each side) was added to the design canvas, so the outer pair can sit outside the locus when the target lies near one of its ends. Flanking sequence is not part of the local homology table, so its specificity is tested genome-wide in step 4 rather than assumed.</p></div>
+      {% endif %}
+      {% if design.relaxed_constraints %}
+        <div class="notice notice-caution"><strong>Primer constraints widened</strong><p>No primer pair met the requested Tm/length limits in the most discriminating windows, so the designer widened them to Tm {{ '%.0f'|format(design.effective_params.tm_min) }}–{{ '%.0f'|format(design.effective_params.tm_max) }} °C and primers up to {{ design.effective_params.max_length }} nt. Check the primers' Tm against your polymerase before ordering.</p></div>
+      {% elif design.target_rank and design.target_rank > 1 %}
+        <div class="notice"><strong>Next-best window used</strong><p>The most discriminating window allowed no primer pair within the requested limits (typically extreme GC content), so the assay is built on window #{{ design.target_rank }} of the ranked list.</p></div>
+      {% endif %}
+
+      <div class="table-toolbar" style="margin-top:40px;"><div><p class="section-kicker">Step 2 · round 1</p><h2>Long-range outer pair</h2></div></div>
+      {% if design.outer %}
+        <div class="primer-pair-card">
+          <p class="primer-pair-meta primer-pair-meta-top">Product: <strong>{{ "{:,}".format(design.outer.size) }} bp</strong>{% if design.long_range_limited %} — the longest workable span available here; {{ "{:,}".format(long_range_max) }} bp would need more contiguous sequence than this locus and its flanks provide.{% endif %}</p>
+          <div class="primer-pair-grid">
+            {{ primer_card('Outer forward', design.outer.forward) }}
+            {{ primer_card('Outer reverse', design.outer.reverse) }}
+          </div>
+        </div>
+      {% else %}
+        <div class="empty-state"><span>i</span><div><h2>No outer pair could be placed</h2><p>There is not enough sequence around the target region for a long-range round. Run the inner pair below as a single-round PCR, and treat its specificity with extra care.</p></div></div>
+      {% endif %}
+
+      <div class="table-toolbar" style="margin-top:40px;"><div><p class="section-kicker">Step 3 · round 2</p><h2>{{ inner_min }}–{{ inner_max }} bp inner pair{% if design.reused_primer %} (hemi-nested){% endif %}</h2></div></div>
+      <div class="primer-pair-card">
+        <p class="primer-pair-meta primer-pair-meta-top">Product: <strong>{{ design.inner.size }} bp</strong>{% if design.reused_primer %} — the round 1 {{ design.reused_primer }} primer already sits close enough to the target, so it is reused and only one new oligo is needed.{% endif %}</p>
+        <div class="primer-pair-grid">
+          {{ primer_card('Inner forward', design.inner.forward, design.reused_primer == 'forward') }}
+          {{ primer_card('Inner reverse', design.inner.reverse, design.reused_primer == 'reverse') }}
+        </div>
+      </div>
+
+      <div class="table-toolbar" style="margin-top:40px;"><div><p class="section-kicker">Step 4 · whole genome</p><h2>Genome-wide check</h2></div></div>
+      <div class="genome-check" data-genome-check data-url="{{ url_for('primer_design_genome_check', gene=gene, **request.args.to_dict()) }}">
+        <div class="genome-check-running"><span class="genome-check-spinner" aria-hidden="true"></span><p><strong>Checking every candidate against the whole GRCh38 genome…</strong> Virtual PCR with <a href="https://oligoscout.org" target="_blank" rel="noopener">OligoScout</a> usually takes 15–60 seconds. The primers above are hPHD's first choice; if a ranked alternative is cleaner genome-wide it will be recommended here.</p></div>
+      </div>
+
+      {% if design.tail_average < 0.3 %}
+        <div class="notice notice-caution"><strong>Interpret with caution</strong><p>Neither inner primer's 3′ end sits on strongly discriminating sequence — the divergent stretch here is narrower than the primer landing zones. Confirm the product identity (diagnostic digest or Sanger sequencing) rather than relying on the primers alone.</p></div>
+      {% endif %}
+
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const box = document.querySelector('[data-genome-check]');
+  if (!box) return;
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const sev = (flags) => (flags || []).map((f) => `${esc(f.label)}: ${f.severity === 'FAIL' ? 'fail' : 'warning'}`).join(', ') || 'no hairpin, dimer or 3′-end warnings';
+
+  function primerRow(label, seq, th) {
+    const tm = th && th.tm_c != null ? `${Number(th.tm_c).toFixed(1)} °C` : '—';
+    return `<tr><td><strong>${label}</strong></td><td><code>${esc(seq)}</code></td><td>${tm}</td><td>${th ? sev(th.flags) : 'not evaluated'}</td></tr>`;
+  }
+
+  function roundCard(title, pick) {
+    if (!pick) return `<div class="genome-check-card"><h3>${title}</h3><p>No candidate to check.</p></div>`;
+    const v = pick.verdict;
+    let badge, text;
+    const nested = pick.round === 'inner';
+    const blocking = nested ? (pick.off_targets_inside_outer || []) : v.off_targets;
+    if (v.repetitive) { badge = 'serious'; text = 'A primer sits in a genomic repeat (too many binding sites).'; }
+    else if (v.intended_expected && !v.intended) { badge = 'serious'; text = 'The intended product was not found at the expected GRCh38 position.'; }
+    else if (blocking.length) { badge = 'warning'; text = nested ? `${blocking.length} credible off-target product${blocking.length > 1 ? 's' : ''} inside the round 1 amplicon.` : `${blocking.length} credible off-target product${blocking.length > 1 ? 's' : ''} in GRCh38.`; }
+    else { badge = 'good'; text = nested ? 'Single credible product within the round 1 amplicon.' : 'Single credible product in GRCh38: the intended locus.'; }
+    const elsewhere = nested && pick.off_targets_elsewhere ? `<p class="genome-check-meta">${pick.off_targets_elsewhere} further off-target product${pick.off_targets_elsewhere > 1 ? 's' : ''} elsewhere in the genome (listed below). They cannot form when this pair runs on the round 1 product, but do not use this pair alone on genomic DNA.</p>` : '';
+    const intended = v.intended ? `<p class="genome-check-meta">Intended product: ${esc(v.intended.chrom)}:${fmt(v.intended.start)}–${fmt(v.intended.end)} · ${fmt(v.intended.size)} bp</p>` : '';
+    const changed = pick.changed ? `<div class="notice notice-caution"><strong>Use this alternative</strong><p>hPHD's first-choice ${nested ? 'inner' : 'outer'} pair did not pass the genome-wide check${nested ? ' for this nested layout' : ''}; ranked alternative #${pick.rank} is ${pick.clean ? 'clean' : 'the least problematic'}, so order these primers instead of the ones shown above.</p></div>` : '';
+    const dimer = pick.hetero_dimer && pick.hetero_dimer.any ? `<p class="genome-check-meta">Primer–primer dimer: ${esc(pick.hetero_dimer.any)} (any) · ${esc(pick.hetero_dimer['3prime'])} (3′ end)</p>` : '';
+    const offs = v.off_targets.length ? `<div class="table-wrap"><table class="data-table genome-check-table"><thead><tr><th>Off-target product</th><th>Size</th><th>Primers</th><th>Mismatches</th><th>Site Tm (°C)</th><th>Overlaps</th></tr></thead><tbody>${
+      v.off_targets.map((o) => `<tr><td>${esc(o.chrom)}:${fmt(o.start)}–${fmt(o.end)}</td><td>${fmt(o.size)} bp</td><td>${esc(o.orientation)}${o.single_primer ? ' (single primer)' : ''}</td><td>${esc(o.mismatches)}</td><td>${esc(o.site_tm)}</td><td>${(o.overlaps || []).map(esc).join(', ') || '—'}</td></tr>`).join('')
+    }</tbody></table></div>` : '';
+    const weak = v.weak_products_ignored ? `<p class="genome-check-meta">${fmt(v.weak_products_ignored)} weaker product${v.weak_products_ignored > 1 ? 's' : ''} ignored (a binding site melts more than 5 °C below the primer's perfect-match Tm).</p>` : '';
+    return `<div class="genome-check-card"><div class="genome-check-head"><h3>${title}</h3><span class="status-pill status-${badge}">${text}</span></div>
+      ${changed}${intended}
+      <div class="table-wrap"><table class="data-table genome-check-table"><thead><tr><th>Primer</th><th>Sequence (5′→3′)</th><th>NN Tm</th><th>OligoScout QC</th></tr></thead><tbody>
+      ${primerRow('Forward', pick.forward, pick.thermo.forward)}${primerRow('Reverse', pick.reverse, pick.thermo.reverse)}</tbody></table></div>
+      ${dimer}${elsewhere}${offs}${weak}</div>`;
+  }
+
+  function render(data) {
+    if (data.status === 'unavailable' || data.status === 'error') {
+      box.innerHTML = `<div class="notice"><strong>Genome-wide check not evaluated</strong><p>${esc(data.message)} The design above is unaffected, but its specificity outside the local pseudogene table has not been tested.</p></div>`;
+      return;
+    }
+    const r = data.rule;
+    const roundOf = (pick, round) => pick ? { ...pick, round } : pick;
+    box.innerHTML = roundCard('Round 1 · long-range outer pair', roundOf(data.outer, 'outer')) + roundCard('Round 2 · inner pair (runs on the round 1 product)', roundOf(data.inner, 'inner'))
+      + `<p class="genome-check-meta">Virtual PCR on GRCh38 (24 chromosomes) by OligoScout ${esc(data.engine || '')}: ≤${r.max_mismatches} mismatches per primer, ≤${r.terminal_max} in the 3′-terminal ${r.terminal_window} nt, products ${fmt(r.product_range[0])}–${fmt(r.product_range[1])} bp; ${data.candidates.length} ranked candidates screened. Checked ${esc(data.checked_at)}.</p>`;
+  }
+
+  async function poll(job) {
+    const url = box.dataset.url + (job ? `&job=${encodeURIComponent(job)}` : '');
+    try {
+      const response = await fetch(url, { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      if (data.status === 'running') { setTimeout(() => poll(data.job_id), 5000); return; }
+      render(data);
+    } catch (error) {
+      render({ status: 'error', message: 'The genome-wide check could not be reached.' });
+    }
+  }
+  poll(null);
+})();
+</script>
+{% endblock %}

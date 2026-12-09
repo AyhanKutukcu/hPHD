@@ -1,0 +1,4 @@
+# Keep LF line endings in the repository and in checkouts (the site runs on Linux).
+* text=auto eol=lf
+*.png binary
+*.gz binary

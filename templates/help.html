@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Contact · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="shell page-hero-grid">
+    <div><p class="eyebrow"><span></span> Project support</p><h1>Help and contact.</h1></div>
+    <p>Meet the project team, find the Trakya University campus and send a locally validated enquiry.</p>
+  </div>
+</section>
+
+<section class="section shell" id="team">
+  <div class="section-heading split-heading compact-heading">
+    <div><p class="section-kicker">Project team</p><h2>People behind the database</h2></div>
+    <p>Academic and bioinformatics contributors supporting the Human Pseudogenes and Homology Database.</p>
+  </div>
+  <div class="team-grid">
+    {% for person in team %}
+      <article class="team-card">
+        <div><p>{{ person.role }}</p><h2>{{ person.name }}</h2>
+          <div class="team-links">
+            {% if person.linkedin %}<a href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+            {% if person.profile %}<a href="{{ person.profile }}" target="_blank" rel="noopener">Academic profile ↗</a>{% endif %}
+            {% if person.email %}<a href="mailto:{{ person.email }}">Email</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="shell contact-grid">
+    <div class="contact-copy">
+      <p class="section-kicker">Get in touch</p>
+      <h2>How can the project team help?</h2>
+      <p>Send a question about the database, a gene record or a potential contribution.</p>
+      <div class="address-card"><span>TR</span><div><strong>Trakya University</strong><p>Ahmet Karadeniz Campus<br>22020 Merkez / Edirne, Türkiye</p></div></div>
+      <div class="map-card">
+        <iframe title="Trakya University Ahmet Karadeniz Campus map" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2981.9862194871325!2d26.6206061!3d41.6344293!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b33aba49aba687%3A0xeff543895dfd7b2f!2sProfes%C3%B6r%20Dr.%20Ahmet%20Karadeniz%20Yerle%C5%9Fkesi%20M%C3%BChendislik%20Mimarl%C4%B1k%20Fak%C3%BCltesi!5e0!3m2!1str!2str!4v1707029687012!5m2!1str!2str" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <form class="panel-form contact-form" action="{{ url_for('contact') }}" method="post">
+      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-section-heading"><span>?</span><div><h2>Send a message</h2><p>All fields are required.</p></div></div>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+      <label class="field field-spaced"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field field-spaced"><span>Message</span><textarea name="message" rows="7" required placeholder="Describe your question or contribution"></textarea></label>
+      <button class="button button-primary button-full" type="submit">Send message <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

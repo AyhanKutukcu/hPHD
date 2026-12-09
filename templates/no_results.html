@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}No Primer Record · Human Pseudogenes and Homology Database{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+  <div class="shell result-hero-inner">
+    <div><p class="eyebrow"><span></span> Primer search</p><h1>No curated primer record found.</h1><p>The database currently contains primer evidence for <strong>{{ gene_count }} genes</strong>. No matching record is available for “{{ query }}”.</p></div>
+    <div class="result-actions"><a class="button button-light" href="{{ url_for('home') }}">Try another search</a><a class="button button-outline-light" href="{{ url_for('submission') }}">Submit evidence</a></div>
+  </div>
+</section>
+<section class="section shell">
+  <div class="available-genes-panel">
+    <div><p class="section-kicker">Available records</p><h2>Choose a curated gene.</h2><p>Open any gene below to review its primer pairs, PCR evidence, article links and supplied OMIM records.</p></div>
+    <div class="available-gene-list">{% for available_gene in available_genes %}<a href="{{ url_for('search', mode='primers', query=available_gene) }}">{{ available_gene }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}
